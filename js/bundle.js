@@ -3558,8 +3558,8 @@ class Store {
         projectTopic: "Parque Solar 30 MW Vaca Muerta (USD 30M)",
         clientMessage: "Solicitamos ficha técnica y estructura de financiamiento para el Parque Solar de 30 MW en Vaca Muerta. Interés en coordinar reunión ejecutiva con Javier Diaz.",
         assignedConsultantName: "Javier Ignacio Diaz",
-        assignedConsultantEmail: "contacto@energycpy.com",
-        assignedConsultantPhone: "+54 9 351 XXX-XXXX",
+        assignedConsultantEmail: "jidiaz@energycpy.com",
+        assignedConsultantPhone: "+54 9 351 2064791",
         senderAccount: "inventario.energycpy@gmail.com",
         status: "pendiente"
       },
@@ -3574,8 +3574,8 @@ class Store {
         projectTopic: "Parque Solar Fotovoltaico MATER 50 MW - Salta (USD 50M)",
         clientMessage: "Requerimos información sobre el punto de interconexión en Salta y condiciones del contrato PPA bajo régimen MATER.",
         assignedConsultantName: "Javier Ignacio Diaz",
-        assignedConsultantEmail: "contacto@energycpy.com",
-        assignedConsultantPhone: "+54 9 351 XXX-XXXX",
+        assignedConsultantEmail: "jidiaz@energycpy.com",
+        assignedConsultantPhone: "+54 9 351 2064791",
         senderAccount: "inventario.energycpy@gmail.com",
         status: "pendiente"
       },
@@ -3590,8 +3590,8 @@ class Store {
         projectTopic: "Estancia Productiva 17.000 ha con Riego Mendoza (USD 60M)",
         clientMessage: "Interés en conocer los derechos de agua para riego, superficie cultivable y términos de venta o asociación estratégica de la estancia productiva.",
         assignedConsultantName: "Javier Ignacio Diaz",
-        assignedConsultantEmail: "contacto@energycpy.com",
-        assignedConsultantPhone: "+54 9 351 XXX-XXXX",
+        assignedConsultantEmail: "jidiaz@energycpy.com",
+        assignedConsultantPhone: "+54 9 351 2064791",
         senderAccount: "inventario.energycpy@gmail.com",
         status: "pendiente"
       }
@@ -5280,8 +5280,8 @@ class ProjectsModule {
       javier: {
         name: "Javier Ignacio Díaz",
         role: "Director Ejecutivo & Consultor Principal",
-        email: "contacto@energycpy.com",
-        phone: "+54 9 351 XXX-XXXX",
+        email: "jidiaz@energycpy.com",
+        phone: "+54 9 351 2064791",
         wsp: "5493512064791",
         avatar: "J",
         specialty: "Energía Renovable, Minería, Agroindustria, Proyectos de Ingeniería y Foreign Desk"
@@ -5289,7 +5289,7 @@ class ProjectsModule {
       daniel: {
         name: "Daniel González",
         role: "Consultor Senior & Negociaciones Estratégicas",
-        email: "gonzalezmarcelo2105ypf@gmail.com",
+        email: "dgonzalez@energycpy.com",
         phone: "+54 9 2974 23-3028",
         wsp: "5492974233028",
         avatar: "D",
@@ -7093,8 +7093,8 @@ class InquiriesModule {
       projectTopic: chosenProj,
       clientMessage: "Solicito enviar ficha técnica, estructura de capital propuesta y disponibilidad para coordinar reunión ejecutiva.",
       assignedConsultantName: isJavier ? "Javier Ignacio Diaz" : "Daniel Gonzalez",
-      assignedConsultantEmail: isJavier ? "contacto@energycpy.com" : "gonzalezmarcelo2105ypf@gmail.com",
-      assignedConsultantPhone: isJavier ? "+54 9 351 XXX-XXXX" : "+54 9 2974 23-3028",
+      assignedConsultantEmail: isJavier ? "jidiaz@energycpy.com" : "dgonzalez@energycpy.com",
+      assignedConsultantPhone: isJavier ? "+54 9 351 2064791" : "+54 9 2974 23-3028",
       senderAccount: "inventario.energycpy@gmail.com",
       status: "pendiente"
     };
