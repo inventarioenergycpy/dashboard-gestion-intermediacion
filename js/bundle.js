@@ -5445,6 +5445,7 @@ Atentamente.`;
           <div>
             <div class="op-consultant-name">${consultant.name}</div>
             <div class="op-consultant-role">${consultant.role}</div>
+            <div class="op-consultant-email" style="font-size: 11px; margin: 2px 0;">${isEn ? 'Corporate email' : 'Correo corporativo'}: <a href="mailto:${consultant.email}" style="color: var(--blue-main); font-weight: 700;">${consultant.email}</a> &bull; <span style="white-space: nowrap;">WhatsApp: ${consultant.phone}</span></div>
             <div style="font-size: 10px; color: var(--text-muted);">${consultant.specialty}</div>
           </div>
         </div>
@@ -5469,11 +5470,16 @@ Atentamente.`;
     `;
 
     modal.style.display = 'flex';
+    // .modal-backdrop deja opacidad 0 sin la clase "active": sin esto la ventana no se veía
+    modal.classList.add('active');
   }
 
   closeOnePager() {
     const modal = document.getElementById('onePagerModal');
-    if (modal) modal.style.display = 'none';
+    if (modal) {
+      modal.classList.remove('active');
+      modal.style.display = 'none';
+    }
   }
 
   printOnePager() {
