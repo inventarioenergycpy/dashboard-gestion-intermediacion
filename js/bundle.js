@@ -5472,13 +5472,32 @@ Atentamente.`;
     modal.style.display = 'flex';
     // .modal-backdrop deja opacidad 0 sin la clase "active": sin esto la ventana no se veía
     modal.classList.add('active');
+    const sc = modal.querySelector('.one-pager-sheet-scroll');
+    if (sc) sc.scrollTop = 0;
+    // Botón o gesto "atrás" del celular: cierra el resumen en lugar de salir del dashboard (2026-12-06)
+    if (!(history.state && history.state.ecpyOnePager)) {
+      history.pushState({ ecpyOnePager: true }, '');
+    }
+    if (!this._onePagerPopstate) {
+      this._onePagerPopstate = () => this.hideOnePager();
+      window.addEventListener('popstate', this._onePagerPopstate);
+    }
   }
 
-  closeOnePager() {
+  hideOnePager() {
     const modal = document.getElementById('onePagerModal');
+    const estabaAbierto = !!modal && modal.style.display === 'flex';
     if (modal) {
       modal.classList.remove('active');
       modal.style.display = 'none';
+    }
+    return estabaAbierto;
+  }
+
+  closeOnePager() {
+    const estabaAbierto = this.hideOnePager();
+    if (estabaAbierto && history.state && history.state.ecpyOnePager) {
+      history.back();
     }
   }
 

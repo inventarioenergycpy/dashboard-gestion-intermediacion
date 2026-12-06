@@ -1276,3 +1276,155 @@
     border-top: 1px solid #cbd5e1 !important;
   }
 }
+
+/* Resumen ejecutivo en celular (2026-12-06): pantalla completa, barra compacta y cerrar siempre visible */
+@media screen and (max-width: 640px) {
+  #onePagerModal.one-pager-modal-overlay {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  #onePagerModal .one-pager-modal-container {
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+
+  #onePagerModal .one-pager-actions-bar {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 10px;
+    flex-shrink: 0;
+  }
+
+  #onePagerModal .one-pager-actions-left {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding-right: 52px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #onePagerModal .badge-onepager-live {
+    font-size: 0.66rem;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+  }
+
+  #onePagerModal .btn-lang-toggle {
+    min-width: 44px;
+    min-height: 36px;
+  }
+
+  #onePagerModal .one-pager-actions-right {
+    flex: 1 1 100%;
+    display: flex;
+  }
+
+  #onePagerModal .one-pager-actions-right .btn-print-pdf {
+    flex: 1 1 auto;
+    min-height: 44px;
+    justify-content: center;
+    font-size: 0.78rem;
+  }
+
+  #onePagerModal .modal-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 1;
+    border-radius: 8px;
+    z-index: 20;
+  }
+
+  #onePagerModal .one-pager-sheet-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: block;
+    padding: 8px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  #onePagerModal .one-pager-sheet {
+    padding: 14px 12px;
+    overflow: hidden;
+  }
+
+  #onePagerModal .op-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #onePagerModal .op-meta-box {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  #onePagerModal .op-ref-code,
+  #onePagerModal .op-meta-box > div:first-child {
+    overflow-wrap: anywhere;
+  }
+
+  #onePagerModal .op-brand-title {
+    font-size: 1.1rem;
+  }
+
+  #onePagerModal .op-project-title {
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  #onePagerModal .op-deal-bar,
+  #onePagerModal .op-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #onePagerModal .op-deal-col,
+  #onePagerModal .op-metric-box {
+    min-width: 0;
+  }
+
+  #onePagerModal .op-deal-val,
+  #onePagerModal .op-metric-val {
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+  }
+
+  #onePagerModal .op-footer-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  #onePagerModal .op-consultant-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #onePagerModal .op-consultant-links .btn {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  #onePagerModal .op-consultant-email {
+    overflow-wrap: anywhere;
+  }
+}
