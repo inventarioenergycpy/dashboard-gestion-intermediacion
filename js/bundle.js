@@ -1725,6 +1725,7 @@ const DEFAULT_PROJECTS = [
   },
   {
     "id": "palermo-aike-chubut",
+    "refCode": "palermo-aike-santa-cruz",
     "category": "petroleo",
     "sector": "Petróleo, Gas & Infraestructura",
     "assignedAgent": "daniel",
@@ -1736,21 +1737,21 @@ const DEFAULT_PROJECTS = [
     "defaultStatus": "activo",
     "modality": "Socio Inversor",
     "roi": "Plan No Convencional",
-    "statusProgress": "Proyecto oficial integral presentado por Chubut para exploración no convencional",
+    "statusProgress": "Proyecto oficial integral presentado por Santa Cruz para exploración no convencional",
     "isPrivatePlacement": false,
     "coverImage": "assets/images/logo_energy_cpy_cover_white.png",
     "totalSlides": 5,
     "slidePrefix": "assets/slides/ENERGY_CPY_Argentina_REIT_Investment_Strategy___Argentina_2026_page_",
     "es": {
       "categoryTag": "Shale Oil & Gas — Palermo Aike",
-      "title": "Desarrollo No Convencional Palermo Aike Chubut",
-      "location": "Chubut / Cuenca Austral, Argentina",
+      "title": "Desarrollo No Convencional Palermo Aike Santa Cruz",
+      "location": "Santa Cruz / Cuenca Austral, Argentina",
       "statusLabel": "Socio Inversor — Plan Integral",
-      "description": "Proyecto exploratorio y de desarrollo no convencional en la formación Palermo Aike, considerada la segunda mayor reserva de shale de Argentina después de Vaca Muerta. Presentado oficialmente por la provincia de Chubut.",
+      "description": "Proyecto exploratorio y de desarrollo no convencional en la formación Palermo Aike, considerada la segunda mayor reserva de shale de Argentina después de Vaca Muerta. Presentado oficialmente por la provincia de Santa Cruz.",
       "thesis": "Oportunidad pionera de ingresar en la frontera no convencional de la Patagonia sur con beneficios tributarios provinciales y elegibilidad para el régimen RIGI.",
       "highlights": [
         "Segunda roca generadora no convencional de mayor volumen de Argentina.",
-        "Proyecto integral con respaldo institucional de la Gobernación de Chubut.",
+        "Proyecto integral con respaldo institucional de la Gobernación de Santa Cruz.",
         "Búsqueda de operadoras y consorcios inversores para pozos exploratorios horizontales.",
         "Infraestructura portuaria y de evacuación en el Atlántico Sur.",
         "Elegible para incentivos RIGI de libre disponibilidad de divisas."
@@ -1768,7 +1769,7 @@ const DEFAULT_PROJECTS = [
         },
         {
           "label": "Provincia",
-          "val": "Chubut",
+          "val": "Santa Cruz",
           "color": "text-green"
         },
         {
@@ -1784,14 +1785,14 @@ const DEFAULT_PROJECTS = [
     },
     "en": {
       "categoryTag": "Shale Play — Palermo Aike",
-      "title": "Palermo Aike Unconventional Play Chubut",
-      "location": "Chubut / Austral Basin, Argentina",
+      "title": "Palermo Aike Unconventional Play Santa Cruz",
+      "location": "Santa Cruz / Austral Basin, Argentina",
       "statusLabel": "Equity Partner — Master Plan",
-      "description": "Unconventional exploration and development play targeting the Palermo Aike shale formation, recognized as Argentina's second-largest shale deposit after Vaca Muerta. Officially sponsored by Chubut Province.",
+      "description": "Unconventional exploration and development play targeting the Palermo Aike shale formation, recognized as Argentina's second-largest shale deposit after Vaca Muerta. Officially sponsored by Santa Cruz Province.",
       "thesis": "Pioneering entry into Argentina's newest shale frontier with strong provincial incentives and full RIGI federal investment eligibility.",
       "highlights": [
         "Second-largest unconventional shale resource in Argentina.",
-        "Comprehensive development package sponsored by the Chubut Government.",
+        "Comprehensive development package sponsored by the Santa Cruz Government.",
         "Seeking operating and financial partners for horizontal drilling campaign.",
         "Proximity to deepwater Atlantic export terminals.",
         "Eligible for RIGI FX deregulation and tax stability benefits."
@@ -1809,7 +1810,7 @@ const DEFAULT_PROJECTS = [
         },
         {
           "label": "Province",
-          "val": "Chubut",
+          "val": "Santa Cruz",
           "color": "text-green"
         },
         {
@@ -1831,8 +1832,8 @@ const DEFAULT_PROJECTS = [
     "regulatoryRegime": "Concesión Provincial de Exploración No Convencional & RIGI",
     "financialNote_es": "Cálculo de TIR: Segunda reserva de shale de Argentina con costos de acceso por acre 80% menores a Neuquén. TIR del 27.5% vs. TIR > 15%.",
     "financialNote_en": "IRR Methodology: Argentina second-largest shale play with entry costs 80% below Vaca Muerta. 27.5% IRR vs. IRR > 15%.",
-    "title": "Desarrollo No Convencional Palermo Aike Chubut",
-    "description": "Proyecto exploratorio y de desarrollo no convencional en la formación Palermo Aike, considerada la segunda mayor reserva de shale de Argentina después de Vaca Muerta. Presentado oficialmente por la provincia de Chubut.",
+    "title": "Desarrollo No Convencional Palermo Aike Santa Cruz",
+    "description": "Proyecto exploratorio y de desarrollo no convencional en la formación Palermo Aike, considerada la segunda mayor reserva de shale de Argentina después de Vaca Muerta. Presentado oficialmente por la provincia de Santa Cruz.",
     "status": "activo"
   },
   {
@@ -3150,6 +3151,11 @@ class Store {
               if (dp.modality && !existing.modality) existing.modality = dp.modality;
               if (dp.roi && !existing.roi) existing.roi = dp.roi;
               if (dp.statusProgress && !existing.statusProgress) existing.statusProgress = dp.statusProgress;
+              // 2026-12-06: Palermo Aike está en Santa Cruz (no Chubut); corregir el texto guardado
+              if (existing.statusProgress && dp.id === 'palermo-aike-chubut' && existing.statusProgress.includes('Chubut')) {
+                existing.statusProgress = existing.statusProgress.replace(/Chubut/g, 'Santa Cruz');
+              }
+              if (dp.refCode) existing.refCode = dp.refCode;
 
               // Especial: Asegurar que mineria-diente-oro-verde inicie como bloqueado_por_gestion
               if (dp.id === 'mineria-diente-oro-verde' && (!existing.status || existing.status === 'activo')) {
@@ -5328,7 +5334,7 @@ class ProjectsModule {
       `;
     }).join('');
 
-    const refCode = `ECPY-${(p.id || 'PROJ').toUpperCase().replace(/[^A-Z0-9]/g, '-')}`;
+    const refCode = `ECPY-${(p.refCode || p.id || 'PROJ').toUpperCase().replace(/[^A-Z0-9]/g, '-')}`;
 
     const wspSubject = isEn
       ? `Hello ${consultant.name}, I am contacting you regarding project: ${langData.title} (Ref: ${refCode}). Please provide further details.`
