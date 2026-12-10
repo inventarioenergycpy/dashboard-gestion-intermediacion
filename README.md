@@ -1,4 +1,4 @@
-# Dashboard de Gestión de Proyectos e Intermediación Financiera
+# Dashboard de gestión de proyectos (EnergyCPY)
 
 Plataforma ejecutiva de administración de cartera de proyectos de inversión, sub-gestiones con fondos, matriz de protección legal en 3 capas y control de vigencias.
 

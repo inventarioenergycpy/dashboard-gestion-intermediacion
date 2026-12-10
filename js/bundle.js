@@ -1,5 +1,5 @@
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Standalone Single-Bundle for file:/// and http:// access
  */
 (function() {
@@ -8,7 +8,7 @@
 
 /* --- FILE: store.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Almacenamiento Local Reactivo, Esquema Dinámico y Datos Semilla
  */
 
@@ -20,7 +20,7 @@ const DEFAULT_USERS = [
     id: 'user_javier',
     name: 'Javier',
     email: 'inventario.energycpy@gmail.com',
-    role: 'Administrador & Consultor',
+    role: 'Administrador · Gestor de proyectos',
     isAdmin: true,
     avatar: 'J'
   },
@@ -28,7 +28,7 @@ const DEFAULT_USERS = [
     id: 'user_daniel',
     name: 'Daniel',
     email: 'gonzalezmarcelo2105ypf@gmail.com',
-    role: 'Consultor',
+    role: 'Gestor de proyectos',
     isAdmin: false,
     avatar: 'D'
   }
@@ -36,7 +36,7 @@ const DEFAULT_USERS = [
 
 const DEFAULT_STATUSES = [
   { id: 'activo', label: 'Activo', color: '#10b981', description: 'En proceso de oferta o búsqueda activa de inversores' },
-  { id: 'suspendido', label: 'Suspendido', color: '#94a3b8', description: 'Pausado temporalmente a solicitud del titular o consultor' },
+  { id: 'suspendido', label: 'Suspendido', color: '#94a3b8', description: 'Pausado temporalmente a solicitud del titular o del integrante a cargo' },
   { id: 'bloqueado_por_gestion', label: 'Bloqueado por Gestión', color: '#f59e0b', description: 'En negociación avanzada o exclusividad temporal con un fondo' },
   { id: 'vendido', label: 'Vendido', color: '#a855f7', description: 'Transacción concluida exitosamente' }
 ];
@@ -49,7 +49,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "javier",
     "amountUSD": 300.0,
     "basePrice": 300000000,
-    "overpriceTarget": 15000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 300M",
     "defaultStatus": "activo",
@@ -161,7 +161,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "javier",
     "amountUSD": 30.0,
     "basePrice": 30000000,
-    "overpriceTarget": 2000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 30M",
     "defaultStatus": "activo",
@@ -273,13 +273,13 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "javier",
     "amountUSD": 50.0,
     "basePrice": 50000000,
-    "overpriceTarget": 2500000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 50M (50% Pre-Financiado)",
     "defaultStatus": "activo",
     "modality": "EPC Llave en Mano",
     "roi": "6 Años",
-    "statusProgress": "Ready to Build con co-financiamiento asegurado por fabricante Tier 1",
+    "statusProgress": "Ready to Build con co-financiamiento ofrecido por fabricante Tier 1 (según el titular)",
     "isPrivatePlacement": false,
     "pdfPath": "assets/docs/plantas_solares_2026.pdf",
     "totalSlides": 13,
@@ -287,7 +287,7 @@ const DEFAULT_PROJECTS = [
     "coverImage": "assets/slides/Inversión_en_Plantas_Solares_en_Argentina_2026_page_1.png",
     "es": {
       "categoryTag": "Energía Solar Fotovoltaica",
-      "title": "Plantas Solares Llave en Mano con Financiamiento Asegurado",
+      "title": "Plantas Solares Llave en Mano con Financiamiento del Fabricante",
       "location": "Cuyo y NOA, Argentina",
       "statusLabel": "Co-Financiado 50% CAPEX",
       "description": "Desarrollo estratégico de parques fotovoltaicos llave en mano con el 50% del CAPEX pre-financiado por fabricante líder global de paneles e inversores. Contratos PPA a 15-20 años indexados al USD.",
@@ -375,7 +375,7 @@ const DEFAULT_PROJECTS = [
     "regulatoryRegime": "Contratos Llave en Mano EPC + Marco MATER/CAMMESA",
     "financialNote_es": "Cálculo de TIR: Estructura de co-inversión apalancada con crédito de proveedor que maximiza el retorno sobre capital propio. TIR > 15% holgadamente superada.",
     "financialNote_en": "IRR Methodology: Leveraged co-investment model with vendor credit maximizing equity IRR. Well above the IRR > 15%.",
-    "title": "Plantas Solares Llave en Mano con Financiamiento Asegurado",
+    "title": "Plantas Solares Llave en Mano con Financiamiento del Fabricante",
     "description": "Desarrollo estratégico de parques fotovoltaicos llave en mano con el 50% del CAPEX pre-financiado por fabricante líder global de paneles e inversores. Contratos PPA a 15-20 años indexados al USD.",
     "status": "activo"
   },
@@ -386,7 +386,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 40.0,
     "basePrice": 40000000,
-    "overpriceTarget": 2500000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 40M",
     "defaultStatus": "activo",
@@ -498,7 +498,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 60.0,
     "basePrice": 60000000,
-    "overpriceTarget": 3500000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 60M",
     "defaultStatus": "activo",
@@ -614,7 +614,7 @@ const DEFAULT_PROJECTS = [
     "currency": "USD",
     "amountDisplay": "A Invitación Exclusiva",
     "defaultStatus": "activo",
-    "modality": "Venta Exclusiva a Invitación",
+    "modality": "Venta Privada por Invitación",
     "roi": "Confidencial",
     "statusProgress": "Operación off-market estrictamente confidencial disponible solo bajo NDA firmado",
     "isPrivatePlacement": true,
@@ -622,10 +622,10 @@ const DEFAULT_PROJECTS = [
     "totalSlides": 5,
     "slidePrefix": "assets/slides/ENERGY_CPY_Argentina_REIT_Investment_Strategy___Argentina_2026_page_",
     "es": {
-      "categoryTag": "Private Placement — Gran Lujo",
-      "title": "Venta Exclusiva a Invitación — Hotel de Lujo en Bariloche",
+      "categoryTag": "Venta Privada — Gran Lujo",
+      "title": "Venta Privada por Invitación — Hotel de Lujo en Bariloche",
       "location": "San Carlos de Bariloche, Patagonia, Argentina",
-      "statusLabel": "🔒 Private Placement Off-Market",
+      "statusLabel": "🔒 Venta privada off-market",
       "description": "Emblemático hotel de ultra-lujo situado en un entorno natural privilegiado en Bariloche, Patagonia. Comercialización off-market reservada exclusivamente para inversores calificados bajo estricto acuerdo de confidencialidad (NDA).",
       "thesis": "Activo hotelero trofeo sin equivalentes en la Patagonia, con vistas directas al lago y clientela internacional de alto poder adquisitivo. Datos financieros y dossier disponibles únicamente a invitación.",
       "highlights": [
@@ -638,7 +638,7 @@ const DEFAULT_PROJECTS = [
       "metrics": [
         {
           "label": "Modalidad",
-          "val": "Private Placement",
+          "val": "Off-Market",
           "color": "text-gold"
         },
         {
@@ -653,7 +653,7 @@ const DEFAULT_PROJECTS = [
         },
         {
           "label": "Estado",
-          "val": "Venta Exclusiva",
+          "val": "Venta Privada",
           "color": "text-gold"
         }
       ],
@@ -663,10 +663,10 @@ const DEFAULT_PROJECTS = [
       }
     },
     "en": {
-      "categoryTag": "Private Placement — Ultra Luxury",
+      "categoryTag": "Private Sale — Ultra Luxury",
       "title": "Exclusive Invitation Sale — Luxury Hotel in Bariloche",
       "location": "Bariloche, Patagonia, Argentina",
-      "statusLabel": "🔒 Private Placement Off-Market",
+      "statusLabel": "🔒 Venta privada off-market",
       "description": "Iconic ultra-luxury hotel situated in a prime natural setting in Bariloche, Patagonia. Off-market transaction available exclusively to qualified investors under non-disclosure agreement (NDA).",
       "thesis": "Irreplaceable trophy asset with direct lakefront views and elite international patronage. Financial dossier available strictly upon invitation.",
       "highlights": [
@@ -674,12 +674,12 @@ const DEFAULT_PROJECTS = [
         "Irreplaceable lakefront location with signature Andean architecture.",
         "Highest tier of international hospitality standards.",
         "Data room access granted exclusively following investor verification and signed NDA.",
-        "Direct confidential advisory with Energy CPY executives."
+        "Direct, confidential contact with the EnergyCPY team member in charge."
       ],
       "metrics": [
         {
           "label": "Deal Structure",
-          "val": "Private Placement",
+          "val": "Off-Market",
           "color": "text-gold"
         },
         {
@@ -707,11 +707,11 @@ const DEFAULT_PROJECTS = [
     "tir": "26.0%",
     "tir_target": "TIR > 15%",
     "ebitda": "USD 12.5M/año (Margen 38%)",
-    "capitalStructure": "Venta Exclusiva a Invitación / Private Placement",
+    "capitalStructure": "Venta Privada por Invitación",
     "regulatoryRegime": "Dominio Privado Registrado con Habilitación Hotelera 5 Estrellas",
     "financialNote_es": "Cálculo de TIR: Ocupación en 4 estaciones en Bariloche con ADR promedio de USD 420/noche. TIR proyectada del 26.0% vs. TIR > 15%.",
     "financialNote_en": "IRR Methodology: 4-season prime occupancy with average USD 420 ADR. Projected 26.0% IRR vs. IRR > 15%.",
-    "title": "Venta Exclusiva a Invitación — Hotel de Lujo en Bariloche",
+    "title": "Venta Privada por Invitación — Hotel de Lujo en Bariloche",
     "description": "Emblemático hotel de ultra-lujo situado en un entorno natural privilegiado en Bariloche, Patagonia. Comercialización off-market reservada exclusivamente para inversores calificados bajo estricto acuerdo de confidencialidad (NDA).",
     "status": "activo"
   },
@@ -726,7 +726,7 @@ const DEFAULT_PROJECTS = [
     "currency": "USD",
     "amountDisplay": "A Invitación Exclusiva",
     "defaultStatus": "activo",
-    "modality": "Venta Exclusiva a Invitación",
+    "modality": "Venta Privada por Invitación",
     "roi": "Confidencial",
     "statusProgress": "Operación off-market estrictamente confidencial disponible solo bajo NDA firmado",
     "isPrivatePlacement": true,
@@ -734,10 +734,10 @@ const DEFAULT_PROJECTS = [
     "totalSlides": 5,
     "slidePrefix": "assets/slides/ENERGY_CPY_Argentina_REIT_Investment_Strategy___Argentina_2026_page_",
     "es": {
-      "categoryTag": "Private Placement — Gran Lujo",
-      "title": "Venta Exclusiva a Invitación — Hotel de Lujo en Córdoba",
+      "categoryTag": "Venta Privada — Gran Lujo",
+      "title": "Venta Privada por Invitación — Hotel de Lujo en Córdoba",
       "location": "Córdoba, Argentina",
-      "statusLabel": "🔒 Private Placement Off-Market",
+      "statusLabel": "🔒 Venta privada off-market",
       "description": "Distinguido establecimiento hotelero de máxima jerarquía en la provincia de Córdoba. Operación off-market de colocación privada sin mención de estudios financieros públicos, orientada a grupos selectos.",
       "thesis": "Patrimonio arquitectónico e inmobiliario de primer orden con posicionamiento líder en turismo corporativo y eventos de alta gama en el centro del país.",
       "highlights": [
@@ -745,12 +745,12 @@ const DEFAULT_PROJECTS = [
         "Instalaciones de primer nivel para congresos internacionales y hotelería premium.",
         "Historial de ocupación y marca consolidada en la región central.",
         "Entrega de memorias económicas y técnicas supeditada a firma de NDA formal.",
-        "Atención directa y reservada por parte del consultor a cargo."
+        "Atención directa y reservada por parte del integrante del equipo a cargo."
       ],
       "metrics": [
         {
           "label": "Modalidad",
-          "val": "Private Placement",
+          "val": "Off-Market",
           "color": "text-gold"
         },
         {
@@ -765,7 +765,7 @@ const DEFAULT_PROJECTS = [
         },
         {
           "label": "Estado",
-          "val": "Venta Exclusiva",
+          "val": "Venta Privada",
           "color": "text-gold"
         }
       ],
@@ -775,14 +775,14 @@ const DEFAULT_PROJECTS = [
       }
     },
     "en": {
-      "categoryTag": "Private Placement — Ultra Luxury",
+      "categoryTag": "Private Sale — Ultra Luxury",
       "title": "Exclusive Invitation Sale — Luxury Hotel in Córdoba",
       "location": "Córdoba, Argentina",
-      "statusLabel": "🔒 Private Placement Off-Market",
-      "description": "Distinguished premier luxury hotel in Córdoba province. Private placement off-market transaction without public financial figures, tailored for select institutional groups.",
+      "statusLabel": "🔒 Venta privada off-market",
+      "description": "Distinguished premier luxury hotel in Córdoba province. Private off-market sale without public financial figures, tailored for select institutional groups.",
       "thesis": "Prime architectural and real estate asset leading in executive tourism and major corporate conventions in Central Argentina.",
       "highlights": [
-        "Private placement off-market transaction by direct invitation.",
+        "Private off-market sale by direct invitation.",
         "State-of-the-art facilities for international conventions and luxury lodging.",
         "Proven historical occupancy and distinguished regional brand.",
         "Economic and operational disclosures released exclusively upon signed NDA.",
@@ -791,7 +791,7 @@ const DEFAULT_PROJECTS = [
       "metrics": [
         {
           "label": "Deal Structure",
-          "val": "Private Placement",
+          "val": "Off-Market",
           "color": "text-gold"
         },
         {
@@ -819,11 +819,11 @@ const DEFAULT_PROJECTS = [
     "tir": "25.5%",
     "tir_target": "TIR > 15%",
     "ebitda": "USD 6.8M/año (Margen 36%)",
-    "capitalStructure": "Venta Exclusiva a Invitación / Private Placement",
+    "capitalStructure": "Venta Privada por Invitación",
     "regulatoryRegime": "Título Notarial Perfecto & Certificación Turística Provincial",
     "financialNote_es": "Cálculo de TIR: Centro de convenciones y golf resort con ingresos por eventos corporativos y escapadas de fin de semana. TIR del 25.5% frente al TIR > 15%.",
     "financialNote_en": "IRR Methodology: Convention center and golf resort with recurring corporate events cash flow. 25.5% IRR vs. IRR > 15%.",
-    "title": "Venta Exclusiva a Invitación — Hotel de Lujo en Córdoba",
+    "title": "Venta Privada por Invitación — Hotel de Lujo en Córdoba",
     "description": "Distinguido establecimiento hotelero de máxima jerarquía en la provincia de Córdoba. Operación off-market de colocación privada sin mención de estudios financieros públicos, orientada a grupos selectos.",
     "status": "activo"
   },
@@ -834,7 +834,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "javier",
     "amountUSD": 60.0,
     "basePrice": 60000000,
-    "overpriceTarget": 3500000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 60M",
     "defaultStatus": "activo",
@@ -946,7 +946,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "javier",
     "amountUSD": 60.0,
     "basePrice": 60000000,
-    "overpriceTarget": 3500000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 60M",
     "defaultStatus": "bloqueado_por_gestion",
@@ -1058,7 +1058,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "javier",
     "amountUSD": 50.0,
     "basePrice": 50000000,
-    "overpriceTarget": 3000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 50M",
     "defaultStatus": "activo",
@@ -1170,7 +1170,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "javier",
     "amountUSD": 150.0,
     "basePrice": 150000000,
-    "overpriceTarget": 8000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 100M - 200M",
     "defaultStatus": "activo",
@@ -1282,13 +1282,13 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "javier",
     "amountUSD": 11.0,
     "basePrice": 11000000,
-    "overpriceTarget": 1000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 11M",
     "defaultStatus": "activo",
     "modality": "Venta",
     "roi": "Exploración OK",
-    "statusProgress": "Estudios de exploración geoquímica y geofísica concluidos con dictamen favorable",
+    "statusProgress": "Estudios de exploración geoquímica y geofísica concluidos con resultado favorable (según el titular)",
     "isPrivatePlacement": false,
     "coverImage": "assets/images/logo_energy_cpy_cover_white.png",
     "totalSlides": 5,
@@ -1394,13 +1394,13 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "javier",
     "amountUSD": 3500.0,
     "basePrice": 3500000000,
-    "overpriceTarget": 50000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 3.500M (USD 3.5B)",
     "defaultStatus": "activo",
     "modality": "Venta / Socio Inversor",
     "roi": "Exploración Avanzada NI 43-101",
-    "statusProgress": "Valuación estratégica de USD 3.500M (USD 3.5B) basada en potencial de 35,68M Oz Au in-situ (37 Mt @ 30 g/t Au). Venta total o socio inversor.",
+    "statusProgress": "Precio pretendido por el titular: USD 3.500M (USD 3.5B) basada en potencial de 35,68M Oz Au in-situ (37 Mt @ 30 g/t Au). Venta total o socio inversor.",
     "isPrivatePlacement": false,
     "coverImage": "assets/images/logo_energy_cpy_cover_white.png",
     "totalSlides": 5,
@@ -1410,8 +1410,8 @@ const DEFAULT_PROJECTS = [
       "title": "Proyecto Minero de Oro 'Mina San Antonio'",
       "location": "San Juan, Argentina",
       "statusLabel": "USD 3.500M (USD 3.5B) — Venta / Socio Inversor",
-      "description": "Propiedad minera aurífera de 2.708,12 hectáreas (150 pertenencias) en el prolífico cinturón El Indio / Cordillera Frontal. Cuenta con informe técnico bajo estándar NI 43-101, leyes de hasta 65,7 g/t Au en ALS Global con oro visible comprobado, canon 2025 al día, mensura en trámite, plan de inversiones Art. 217 aprobado e IIA integrado.",
-      "thesis": "Oportunidad de adquisición total (USD 3.500M) o incorporación de socio inversor estratégico en un megayacimiento aurífero de clase mundial con potencial de 35,68 millones de Onzas Troy in-situ en el cinturón Veladero - Del Carmen. Valuación de USD 98/oz in-situ (3,8% del metal contenido a USD 2.600/oz) con estabilidad fiscal RIGI a 30 años.",
+      "description": "Propiedad minera aurífera de 2.708,12 hectáreas (150 pertenencias) en el prolífico cinturón El Indio / Cordillera Frontal. Cuenta, según el titular, con un reporte bajo estándar NI 43-101, leyes de hasta 65,7 g/t Au en ALS Global con oro visible comprobado, canon 2025 al día, mensura en trámite, plan de inversiones Art. 217 aprobado e IIA integrado.",
+      "thesis": "Oportunidad de adquisición total (USD 3.500M) o incorporación de socio inversor estratégico en un megayacimiento aurífero de clase mundial con potencial de 35,68 millones de Onzas Troy in-situ en el cinturón Veladero - Del Carmen. Equivale a USD 98/oz in-situ (3,8% del metal contenido a USD 2.600/oz) con estabilidad fiscal RIGI a 30 años.",
       "highlights": [
         "Concesión minera de 1ª categoría (Expte. 1124.011-P-2011, 2.708,12 ha, 150 pertenencias) 100% titularidad de CBR Compañía Minera S.A.",
         "Ensayos certificados por ALS Global Lima con leyes excepcionales de hasta 65,7 g/t Au (Au-SCR21) y 9,98 g/t Au con presencia de oro visible dendrítico.",
@@ -1421,7 +1421,7 @@ const DEFAULT_PROJECTS = [
       ],
       "metrics": [
         {
-          "label": "Valuación Activo",
+          "label": "Precio pretendido",
           "val": "USD 3.500M (USD 3.5B)",
           "color": "text-gold"
         },
@@ -1493,10 +1493,10 @@ const DEFAULT_PROJECTS = [
     "ebitda": "USD 650M/año (Régimen Tier-1)",
     "capitalStructure": "100% Venta de Concesión Minera o Joint Venture (Earn-in exploratorio)",
     "regulatoryRegime": "Código de Minería de la Nación, Ley 24.196 & Régimen RIGI (Ley 27.742)",
-    "financialNote_es": "Valuación de USD 3.500M sustentada en el potencial in-situ de 35,68M Oz Au estimadas por dictamen mineralógico sobre 37 Mt a 30 g/t Au promedio. Múltiplo de USD 98/oz in-situ en el corredor aurífero más rico de Latinoamérica. Modelo de mega-operación escalable a 500.000 Oz Au/año generando > USD 650M EBITDA/año.",
+    "financialNote_es": "Precio pretendido de USD 3.500M, que el titular sustenta en el potencial in-situ de 35,68M Oz Au estimadas por un estudio mineralógico del titular sobre 37 Mt a 30 g/t Au promedio. Múltiplo de USD 98/oz in-situ en el corredor aurífero más rico de Latinoamérica. Modelo de mega-operación escalable a 500.000 Oz Au/año generando > USD 650M EBITDA/año.",
     "financialNote_en": "USD 3.5 Billion valuation underpinned by 35.68M Oz Au in-situ resource potential based on mineralogical assessment of 37 Mt at 30 g/t Au. Benchmark multiple of USD 98/oz in-situ along South America's premier gold belt. Scalable to a Tier-1 500k Oz Au/year operation generating > USD 650M EBITDA/year.",
     "title": "Proyecto Minero de Oro 'Mina San Antonio'",
-    "description": "Propiedad minera aurífera de gran escala (> 2.700 hectáreas, 150 pertenencias) emplazada en el prolífico cinturón aurífero andino de San Juan (Cordillera Frontal). Cuenta con informe técnico bajo estándar NI 43-101, leyes de hasta 65,7 g/t Au certificadas por laboratorio internacional con oro visible comprobado, canon al día, plan de inversiones aprobado e IIA vigente.",
+    "description": "Propiedad minera aurífera de gran escala (> 2.700 hectáreas, 150 pertenencias) emplazada en el prolífico cinturón aurífero andino de San Juan (Cordillera Frontal). Cuenta, según el titular, con un reporte bajo estándar NI 43-101, leyes de hasta 65,7 g/t Au certificadas por laboratorio internacional con oro visible comprobado, canon al día, plan de inversiones aprobado e IIA vigente.",
     "status": "activo"
   },
   {
@@ -1506,7 +1506,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 180.0,
     "basePrice": 180000000,
-    "overpriceTarget": 10000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 180M",
     "defaultStatus": "activo",
@@ -1605,7 +1605,7 @@ const DEFAULT_PROJECTS = [
     "ebitda": "USD 42.0M/año (Margen 28%)",
     "capitalStructure": "100% Venta de Paquete Integral (Refinería + 500 Pozos)",
     "regulatoryRegime": "Mercado Desregulado de Combustibles & Concesiones Hidrocarburíferas",
-    "financialNote_es": "Cálculo de TIR: Integración vertical upstream-downstream que captura el crack spread completo sin intermediarios. TIR del 33.0% vs. TIR > 15%.",
+    "financialNote_es": "Cálculo de TIR: Integración vertical upstream-downstream que captura el crack spread completo sin terceros en la cadena. TIR del 33.0% vs. TIR > 15%.",
     "financialNote_en": "IRR Methodology: Fully integrated upstream-downstream capturing complete crack spread margin. 33.0% IRR vs. IRR > 15%.",
     "title": "Oferta de Refineria y explotacion de pozos - La Pampa Argentina",
     "description": "Operación downstream y upstream integrada: refinería Refipampa procesando 750 m³/día con expansión proyectada a 3.000 m³/día y yacimiento Medanito con 500 pozos en producción activa. Data Room listo para auditoría inmediata.",
@@ -1618,7 +1618,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 50.0,
     "basePrice": 50000000,
-    "overpriceTarget": 3000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 50M",
     "defaultStatus": "activo",
@@ -1635,7 +1635,7 @@ const DEFAULT_PROJECTS = [
       "location": "Campo Durán, Salta, Argentina",
       "statusLabel": "USD 50M — Venta",
       "description": "Refinería estratégica en Campo Durán, Salta, con capacidad de procesamiento de 4.000 m³ diarios de crudo y condensados. Red troncal de poliductos y estaciones de carga asociadas para abastecimiento del NOA.",
-      "thesis": "Adquisición a valuación de distress industrial (USD 50M) con gigantesca infraestructura instalada de destilación, ductos y logística regional insustituible.",
+      "thesis": "Adquisición a precio de distress industrial (USD 50M) con gigantesca infraestructura instalada de destilación, ductos y logística regional insustituible.",
       "highlights": [
         "Capacidad instalada de refinación de 4.000 m³/día en el norte argentino.",
         "Red troncal propia de poliductos para transporte de combustibles y GLP.",
@@ -1731,7 +1731,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 200.0,
     "basePrice": 200000000,
-    "overpriceTarget": 10000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "A Estructurar con Socio",
     "defaultStatus": "activo",
@@ -1843,7 +1843,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 350.0,
     "basePrice": 350000000,
-    "overpriceTarget": 15000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 350M",
     "defaultStatus": "activo",
@@ -1955,7 +1955,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 340.0,
     "basePrice": 340000000,
-    "overpriceTarget": 15000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 340M",
     "defaultStatus": "activo",
@@ -2003,7 +2003,7 @@ const DEFAULT_PROJECTS = [
         }
       ],
       "marketTrend": {
-        "local": "Compañía operadora con 15 áreas de concesión adjudicadas, producción inmediata de petróleo y gas, y red de ductos de captación en Cuenca Neuquina.",
+        "local": "Compañía operadora con 15 áreas de concesión adjudicadas, producción inmediata de petróleo y gas, y red de ductos de recolección en Cuenca Neuquina.",
         "intl": "Entrada directa de capital al shale oil más competitivo del hemisferio sur, con costos de desarrollo y punto de equilibrio (break-even) inferiores a USD 35/bbl."
       }
     },
@@ -2012,7 +2012,7 @@ const DEFAULT_PROJECTS = [
       "title": "Oilfield Operator in Vaca Muerta (15 Concessions)",
       "location": "Neuquina Basin, Neuquén, Argentina",
       "statusLabel": "USD 340M — Equity Partner",
-      "description": "Fully established independent oil & gas operator holding 15 exploitation licenses across 3,000 km² in the prolific Neuquina Basin. ~1,200 active wells and >500 staff. Turnkey unconventional well enhancement plan.",
+      "description": "Fully established independent oil & gas operator holding 15 exploitation licenses across 3,000 km² in the prolific Neuquina Basin. ~1,200 active wells and >500 employees. Turnkey unconventional well enhancement plan.",
       "thesis": "Corporate-scale platform company with massive well stock and extensive acreage ready for high-yield unconventional workover and horizontal re-stimulation.",
       "highlights": [
         "15 exploitation licenses covering 3,000 km² in prime Vaca Muerta play.",
@@ -2067,7 +2067,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 1860.0,
     "basePrice": 15000000,
-    "overpriceTarget": 1000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 1.860M (Flexible con Socios Inversores)",
     "defaultStatus": "activo",
@@ -2176,337 +2176,337 @@ const DEFAULT_PROJECTS = [
   {
     "id": "asesoramiento-inbound-funds",
     "category": "asesoramiento",
-    "sector": "Asesoramiento Financiero",
+    "sector": "Servicios del equipo",
     "assignedAgent": "daniel",
     "amountUSD": 0.0,
     "basePrice": 0,
     "overpriceTarget": 0,
     "currency": "USD",
-    "amountDisplay": "Mandato Institucional",
+    "amountDisplay": "Honorario por hitos",
     "defaultStatus": "activo",
-    "modality": "Asset Management & Advisory",
-    "roi": "Continuo",
-    "statusProgress": "Servicio institucional integral con equipo multidisciplinario y cartelera curada",
+    "modality": "Servicio por entregables",
+    "roi": "No aplica",
+    "statusProgress": "Servicio por entregables para titulares que reciben interesados del exterior",
     "isPrivatePlacement": false,
     "coverImage": "assets/images/logo_energy_cpy_cover_white.png",
     "totalSlides": 5,
     "slidePrefix": "assets/slides/ENERGY_CPY_Argentina_REIT_Investment_Strategy___Argentina_2026_page_",
     "es": {
-      "categoryTag": "Banca de Inversión & Mandatos",
-      "title": "Gestión y Administración Integral de Grupos Inversores",
-      "location": "Buenos Aires / Córdoba / Global",
-      "statusLabel": "Servicio Institucional",
-      "description": "Acompañamiento integral para grupos inversores y fondos internacionales (FDI) que buscan estructurar y desplegar capital en activos estratégicos de la economía real argentina.",
-      "thesis": "Plataforma de aterrizaje seguro ('soft landing') que minimiza la fricción regulatoria, cambiaria y legal, asegurando la selección de proyectos con estricto estándar de debida diligencia.",
+      "categoryTag": "Servicios del equipo",
+      "title": "Preparación de proyectos para la visita de interesados del exterior",
+      "location": "Córdoba / Argentina",
+      "statusLabel": "Servicio del equipo",
+      "description": "Relevamiento de campo, sala de datos ordenada y agenda de visitas para titulares de proyectos que reciben a fondos e interesados del exterior.",
+      "thesis": "El titular recibe la documentación de su proyecto ordenada y traducida, y una logística de visita resuelta. Las condiciones comerciales las define el titular con su especialista matriculado.",
       "highlights": [
-        "Cartelera activa de oportunidades de inversión auditadas y de alto rendimiento.",
-        "Estructuración de vehículos societarios locales, cuentas fiduciarias y compliance cambiario.",
-        "Equipo multidisciplinario: analistas financieros, ingenieros, abogados y escribanos.",
-        "Gobierno corporativo y seguimiento de avance de proyectos en tiempo real.",
-        "Asignación de consultor dedicado para interlocución con juntas directivas."
+        "Relevamiento de campo y registro fotográfico autorizado.",
+        "Sala de datos ordenada con la documentación que entrega el titular.",
+        "Agenda y logística de visitas a sitio.",
+        "Soporte de idiomas y comunicación (español, inglés, portugués e italiano).",
+        "Entrega con acta de recepción por cada hito."
       ],
       "metrics": [
         {
           "label": "Servicio",
-          "val": "Gestión Integral",
+          "val": "Preparación documental",
           "color": "text-gold"
         },
         {
           "label": "Alcance",
-          "val": "Fondos Extranjeros",
+          "val": "Titulares de proyectos",
           "color": "text-cyan"
         },
         {
-          "label": "Equipo",
-          "val": "Multidisciplinario",
+          "label": "Honorario",
+          "val": "Fijo o por hitos",
           "color": "text-green"
         },
         {
-          "label": "Modalidad",
-          "val": "Mandato Privado",
+          "label": "Contrato",
+          "val": "Por entregables",
           "color": "text-gold"
         }
       ],
       "marketTrend": {
-        "local": "El nuevo marco macroeconómico argentino y el régimen RIGI generan un flujo masivo de consultas de fondos extranjeros para estructurar adquisiciones directas.",
-        "intl": "Fondos soberanos y de private equity buscan originadores locales con conocimiento regulatorio, contratos NCNDA y acceso directo a activos privados."
+        "local": "Los titulares de proyectos productivos necesitan documentación ordenada, verificable y en dos idiomas para recibir visitas y consultas.",
+        "intl": "Los interesados del exterior piden salas de datos completas y visitas a sitio bien organizadas antes de analizar un proyecto."
       }
     },
     "en": {
-      "categoryTag": "Investment Banking & Advisory",
-      "title": "Comprehensive Asset Management for Investment Groups",
-      "location": "Buenos Aires / Córdoba / Global",
-      "statusLabel": "Institutional Service",
-      "description": "End-to-end advisory and management services for international private equity and foreign direct investment (FDI) groups allocating capital into real Argentine assets.",
-      "thesis": "Turnkey soft-landing platform mitigating regulatory, FX, and legal complexity while delivering rigorously vetted investment-grade deals.",
+      "categoryTag": "Team services",
+      "title": "Project Preparation for Foreign Visitors",
+      "location": "Córdoba / Argentina",
+      "statusLabel": "Team service",
+      "description": "Field survey, organized data room and visit schedule for project owners hosting foreign funds and interested parties.",
+      "thesis": "The owner receives its project documentation organized and translated, plus visit logistics. Commercial terms are set by the owner with its licensed specialist.",
       "highlights": [
-        "Curated pipeline of audited, high-yield investment proposals across key sectors.",
-        "Corporate vehicle structuring, fiduciary escrow administration, and FX compliance.",
-        "Multidisciplinary team of financial modelers, engineers, and legal counsels.",
-        "Corporate governance and real-time project milestone tracking.",
-        "Dedicated partner assignment for board-level liaison."
+        "Field survey and authorized photo record.",
+        "Data room organized with the documents supplied by the owner.",
+        "Site-visit schedule and logistics.",
+        "Language and communication support (Spanish, English, Portuguese and Italian).",
+        "Delivery with a signed acceptance record for each milestone."
       ],
       "metrics": [
         {
           "label": "Service",
-          "val": "Asset Management",
+          "val": "Document preparation",
           "color": "text-gold"
         },
         {
           "label": "Scope",
-          "val": "Foreign Funds",
+          "val": "Project owners",
           "color": "text-cyan"
         },
         {
-          "label": "Team",
-          "val": "Multidisciplinary",
+          "label": "Fee",
+          "val": "Fixed or milestone-based",
           "color": "text-green"
         },
         {
-          "label": "Deal Type",
-          "val": "Private Mandate",
+          "label": "Contract",
+          "val": "Deliverable-based",
           "color": "text-gold"
         }
       ],
       "marketTrend": {
-        "local": "Pro-market reforms and RIGI incentives accelerating institutional foreign capital entry into Argentina natural resources.",
-        "intl": "Sovereign wealth and private equity funds seeking trusted local partners to originate, diligence, and structure private transactions."
+        "local": "Owners of productive projects need organized, verifiable, bilingual documentation to host visits and inquiries.",
+        "intl": "Foreign parties ask for complete data rooms and well-organized site visits before analyzing a project."
       }
     },
-    "dealType": "Asesoramiento / Mandato",
-    "tir": "Estructuración",
-    "tir_target": "TIR > 15%",
-    "ebitda": "Fee Management 1.5% + Carry 15%",
-    "capitalStructure": "Mandato Institucional de Asset Management",
-    "regulatoryRegime": "Contratos NCNDA, Mandatos Fiduciarios & Compliance Internacional",
-    "financialNote_es": "Cálculo de TIR: Retorno continuo basado en honorarios de gestión y carry sobre valorización de activos. Supera cualquier tasa libre de riesgo objetivo (>9%).",
-    "financialNote_en": "IRR Methodology: Ongoing returns from management fees and carried interest on deal execution. Substantially outperforms IRR > 15%.",
-    "title": "Gestión y Administración Integral de Grupos Inversores",
-    "description": "Acompañamiento integral para grupos inversores y fondos internacionales (FDI) que buscan estructurar y desplegar capital en activos estratégicos de la economía real argentina.",
+    "dealType": "Servicio por entregables",
+    "tir": "No aplica",
+    "tir_target": "No aplica",
+    "ebitda": "Honorario fijo o por hitos",
+    "capitalStructure": "Contrato de servicios por entregables",
+    "regulatoryRegime": "CCCN arts. 1251 y 1252 (contrato de servicios)",
+    "financialNote_es": "Servicio del equipo con honorario fijo o por hitos, no atado al cierre de ninguna operación. La operación queda a cargo del especialista matriculado del proyecto; el equipo no representa a las partes ni presta asesoramiento financiero.",
+    "financialNote_en": "Team service with a fixed or milestone-based fee, not tied to the closing of any transaction. The transaction is handled by the project's licensed specialist; the team does not represent the parties or give financial advice.",
+    "title": "Preparación de proyectos para la visita de interesados del exterior",
+    "description": "Relevamiento de campo, sala de datos ordenada y agenda de visitas para titulares de proyectos que reciben a fondos e interesados del exterior.",
     "status": "activo"
   },
   {
     "id": "asesoramiento-gobiernos",
     "category": "asesoramiento",
-    "sector": "Asesoramiento Financiero",
+    "sector": "Servicios del equipo",
     "assignedAgent": "daniel",
     "amountUSD": 0.0,
     "basePrice": 0,
     "overpriceTarget": 0,
     "currency": "USD",
-    "amountDisplay": "Estructuración a Medida",
+    "amountDisplay": "Honorario por hitos",
     "defaultStatus": "activo",
-    "modality": "Estructuración Financiera",
-    "roi": "Estructural",
-    "statusProgress": "Asesoría para entes públicos, provincias y municipios bajo marco RIGI / PPP",
+    "modality": "Servicio por entregables",
+    "roi": "No aplica",
+    "statusProgress": "Servicio por entregables para organismos públicos",
     "isPrivatePlacement": false,
     "coverImage": "assets/images/logo_energy_cpy_cover_white.png",
     "totalSlides": 5,
     "slidePrefix": "assets/slides/ENERGY_CPY_Argentina_REIT_Investment_Strategy___Argentina_2026_page_",
     "es": {
-      "categoryTag": "Finanzas Públicas & Infraestructura",
-      "title": "Financiamiento de Proyectos Gubernamentales e Infraestructura",
-      "location": "Nación, Provincias y Municipios, Argentina",
-      "statusLabel": "Advisory Estructurado",
-      "description": "Diseño y estructuración de instrumentos de financiamiento para estados provinciales, municipios y entes autárquicos destinados a infraestructura energética, vial, hídrica y de transporte.",
-      "thesis": "Monetización y apalancamiento de fondos públicos mediante bonos verdes, fideicomisos de garantía y esquemas PPP/RIGI para viabilizar obras de gran porte sin comprometer el balance fiscal.",
+      "categoryTag": "Servicios del equipo",
+      "title": "Documentación de proyectos de infraestructura pública",
+      "location": "Nación, provincias y municipios, Argentina",
+      "statusLabel": "Servicio del equipo",
+      "description": "Organización de la documentación que provincias, municipios y entes públicos ya elaboraron con sus profesionales, para presentarla en forma clara a interesados.",
+      "thesis": "Los estudios y las estructuras financieras los elaboran y firman los profesionales matriculados del organismo. El equipo ordena, resume y traduce esa información.",
       "highlights": [
-        "Estructuración de bonos verdes, títulos de deuda y fideicomisos de obra pública.",
-        "Adecuación y estructuración de proyectos estratégicos al Régimen RIGI (Ley 27.742).",
-        "Modelos de asociación público-privada (PPP) con repago por tarifas o peajes.",
-        "Dictámenes de viabilidad económica, fiscal y financiera auditables.",
-        "Vínculo con organismos multilaterales de crédito y bancos de desarrollo."
+        "Inventario y orden de la documentación existente del organismo.",
+        "Resumen ejecutivo y presentación en español e inglés, con datos atribuidos a su fuente.",
+        "Sala de datos para la consulta de interesados autorizados.",
+        "Organización de reuniones y visitas a obra.",
+        "Honorario fijo o por hitos, sin componente de éxito."
       ],
       "metrics": [
         {
           "label": "Servicio",
-          "val": "Finanzas Públicas",
+          "val": "Preparación documental",
           "color": "text-gold"
         },
         {
-          "label": "Instrumentos",
-          "val": "Bonos & Fideicomisos",
+          "label": "Alcance",
+          "val": "Entes públicos",
           "color": "text-cyan"
         },
         {
-          "label": "Marco",
-          "val": "RIGI / PPP",
+          "label": "Honorario",
+          "val": "Fijo o por hitos",
           "color": "text-green"
         },
         {
-          "label": "Modalidad",
-          "val": "Estructuración",
+          "label": "Contrato",
+          "val": "Por entregables",
           "color": "text-gold"
         }
       ],
       "marketTrend": {
-        "local": "Estados provinciales y municipios demandan estructuración de esquemas de Participación Público-Privada (PPP) para obras viales, energéticas e hídricas.",
-        "intl": "Bancos multilaterales de crédito (BID, CAF, Banco Mundial) priorizan financiamiento de infraestructura resiliente con gobernanza transparente."
+        "local": "Los titulares de proyectos productivos necesitan documentación ordenada, verificable y en dos idiomas para recibir visitas y consultas.",
+        "intl": "Los interesados del exterior piden salas de datos completas y visitas a sitio bien organizadas antes de analizar un proyecto."
       }
     },
     "en": {
-      "categoryTag": "Public Finance & Infrastructure",
-      "title": "Government Project Financing & Infrastructure Advisory",
-      "location": "Federal, Provincial & Municipal, Argentina",
-      "statusLabel": "Structured Advisory",
-      "description": "Design and structuring of financing instruments for provincial governments, municipalities, and state utilities targeting energy, road, water, and transport infrastructure.",
-      "thesis": "Public balance-sheet optimization via green bonds, infrastructure trusts, and PPP/RIGI mechanisms to fund large-scale developments.",
+      "categoryTag": "Team services",
+      "title": "Documentation of Public Infrastructure Projects",
+      "location": "Federal, provincial & municipal, Argentina",
+      "statusLabel": "Team service",
+      "description": "Organization of the documents that provinces, municipalities and public bodies have already prepared with their professionals, so they can be presented clearly to interested parties.",
+      "thesis": "Studies and financial structures are prepared and signed by the public body's licensed professionals. The team organizes, summarizes and translates that information.",
       "highlights": [
-        "Green bond issuances, debt certificates, and public infrastructure trust funds.",
-        "Project alignment with the federal RIGI framework (Law 27,742).",
-        "Public-Private Partnership (PPP) modeling with user-toll or availability fee repayment.",
-        "Auditable economic and fiscal feasibility appraisals.",
-        "Direct structuring liaison with multilateral development banks."
+        "Inventory and organization of the body's existing documents.",
+        "Executive summary and presentation in Spanish and English, with data attributed to its source.",
+        "Data room for authorized parties.",
+        "Organization of meetings and site visits.",
+        "Fixed or milestone-based fee, with no success component."
       ],
       "metrics": [
         {
           "label": "Service",
-          "val": "Public Finance",
+          "val": "Document preparation",
           "color": "text-gold"
         },
         {
-          "label": "Instruments",
-          "val": "Bonds & Trusts",
+          "label": "Scope",
+          "val": "Public bodies",
           "color": "text-cyan"
         },
         {
-          "label": "Framework",
-          "val": "RIGI / PPP",
+          "label": "Fee",
+          "val": "Fixed or milestone-based",
           "color": "text-green"
         },
         {
-          "label": "Deal Type",
-          "val": "Financial Advisory",
+          "label": "Contract",
+          "val": "Deliverable-based",
           "color": "text-gold"
         }
       ],
       "marketTrend": {
-        "local": "Provinces and municipalities deploying private PPP financing models for critical public infrastructure works.",
-        "intl": "Multilateral development banks and global institutional lenders prioritizing transparent blended-finance infrastructure facilities."
+        "local": "Owners of productive projects need organized, verifiable, bilingual documentation to host visits and inquiries.",
+        "intl": "Foreign parties ask for complete data rooms and well-organized site visits before analyzing a project."
       }
     },
-    "dealType": "Mandato Soberano",
-    "tir": "Honorarios Éxito",
-    "tir_target": "TIR > 9%",
-    "ebitda": "Success Fee 2.0% - 3.5% sobre Capex",
-    "capitalStructure": "Mandato Soberano de Estructuración Financiera",
-    "regulatoryRegime": "Régimen PPP Nacional/Provincial & Agencias Multilaterales",
-    "financialNote_es": "Cálculo de TIR: Estructuración fiduciaria de obra pública sin compromiso de capital propio, con honorarios de éxito en dólares superiores al TIR > 9%.",
-    "financialNote_en": "IRR Methodology: Zero-equity public-private partnership structuring yielding dollar success fees above >9% hurdle rate.",
-    "title": "Financiamiento de Proyectos Gubernamentales e Infraestructura",
-    "description": "Diseño y estructuración de instrumentos de financiamiento para estados provinciales, municipios y entes autárquicos destinados a infraestructura energética, vial, hídrica y de transporte.",
+    "dealType": "Servicio por entregables",
+    "tir": "No aplica",
+    "tir_target": "No aplica",
+    "ebitda": "Honorario fijo o por hitos",
+    "capitalStructure": "Contrato de servicios por entregables",
+    "regulatoryRegime": "CCCN arts. 1251 y 1252 (contrato de servicios)",
+    "financialNote_es": "Servicio del equipo con honorario fijo o por hitos, no atado al cierre de ninguna operación. La operación queda a cargo del especialista matriculado del proyecto; el equipo no representa a las partes ni presta asesoramiento financiero.",
+    "financialNote_en": "Team service with a fixed or milestone-based fee, not tied to the closing of any transaction. The transaction is handled by the project's licensed specialist; the team does not represent the parties or give financial advice.",
+    "title": "Documentación de proyectos de infraestructura pública",
+    "description": "Organización de la documentación que provincias, municipios y entes públicos ya elaboraron con sus profesionales, para presentarla en forma clara a interesados.",
     "status": "activo"
   },
   {
     "id": "asesoramiento-real-estate",
     "category": "asesoramiento",
-    "sector": "Asesoramiento Financiero",
+    "sector": "Servicios del equipo",
     "assignedAgent": "daniel",
     "amountUSD": 0.0,
     "basePrice": 0,
     "overpriceTarget": 0,
     "currency": "USD",
-    "amountDisplay": "Desarrollo Fiduciario",
+    "amountDisplay": "Honorario por hitos",
     "defaultStatus": "activo",
-    "modality": "Desarrollo & Advisory",
-    "roi": "Renta / Plusvalía",
-    "statusProgress": "Vehículos fiduciarios, parques logísticos, loteos y fondos REIT dolarizados",
+    "modality": "Servicio por entregables",
+    "roi": "No aplica",
+    "statusProgress": "Servicio por entregables para titulares de inmuebles",
     "isPrivatePlacement": false,
     "coverImage": "assets/images/logo_energy_cpy_cover_white.png",
     "totalSlides": 5,
     "slidePrefix": "assets/slides/ENERGY_CPY_Argentina_REIT_Investment_Strategy___Argentina_2026_page_",
     "es": {
-      "categoryTag": "Bienes Raíces & REITs",
-      "title": "Gestión de Proyectos de Bienes Raíces & Construcción",
-      "location": "Polos Corporativos e Industriales, Argentina",
-      "statusLabel": "Estructuración Fiduciaria",
-      "description": "Estructuración integral de vehículos de inversión inmobiliaria de renta corporativa (REITs), parques industriales, loteos turísticos y naves logísticas 'triple A' con flujos dolarizados.",
-      "thesis": "Protección patrimonial y rentabilidad en USD mediante el apalancamiento de activos de tierra estratégicos desarrollados bajo contratos fiduciarios de estricta segregación patrimonial.",
+      "categoryTag": "Servicios del equipo",
+      "title": "Difusión y documentación de proyectos inmobiliarios",
+      "location": "Argentina",
+      "statusLabel": "Servicio del equipo",
+      "description": "Preparación de la documentación y difusión autorizada de proyectos inmobiliarios. La operación de cada inmueble está a cargo de su especialista matriculado.",
+      "thesis": "El titular y su corredor inmobiliario matriculado definen el precio y las condiciones. El equipo prepara el material y lo difunde con autorización escrita.",
       "highlights": [
-        "Vehículos fiduciarios de inversión inmobiliaria (REITs) transparentes y dolarizados.",
-        "Desarrollo de naves industriales, centros de distribución y polos logísticos.",
-        "Modelado financiero de flujos de fondos, absorción comercial y retorno al inversor.",
-        "Segregación patrimonial y seguridad jurídica respaldada en el CCCN (Ley 26.994).",
-        "Comercialización de unidades de renta corporativa con inquilinos multinacionales."
+        "Relevamiento y registro fotográfico del inmueble.",
+        "Dossier y presentación en español e inglés.",
+        "Difusión con autorización escrita del titular y del especialista matriculado.",
+        "Agenda de visitas coordinada con el especialista matriculado.",
+        "El especialista matriculado no comparte sus honorarios con el equipo."
       ],
       "metrics": [
         {
           "label": "Servicio",
-          "val": "Real Estate Advisory",
+          "val": "Preparación documental",
           "color": "text-gold"
         },
         {
-          "label": "Activos",
-          "val": "Logística & Hotelería",
+          "label": "Alcance",
+          "val": "Titulares de inmuebles",
           "color": "text-cyan"
         },
         {
-          "label": "Moneda",
-          "val": "Flujos USD",
+          "label": "Honorario",
+          "val": "Fijo o por hitos",
           "color": "text-green"
         },
         {
-          "label": "Modalidad",
-          "val": "Estructuración",
+          "label": "Contrato",
+          "val": "Por entregables",
           "color": "text-gold"
         }
       ],
       "marketTrend": {
-        "local": "El regreso del crédito hipotecario y la regularización de activos impulsan el desarrollo de urbanizaciones, parques logísticos y oficinas corporativas AAA.",
-        "intl": "Costos de construcción en dólares históricamente atractivos en Argentina permiten a desarrolladores internacionales capturar retornos por plusvalía y renta."
+        "local": "Los titulares de proyectos productivos necesitan documentación ordenada, verificable y en dos idiomas para recibir visitas y consultas.",
+        "intl": "Los interesados del exterior piden salas de datos completas y visitas a sitio bien organizadas antes de analizar un proyecto."
       }
     },
     "en": {
-      "categoryTag": "Real Estate & REIT Structuring",
-      "title": "Real Estate & Construction Project Management",
-      "location": "Corporate & Industrial Hubs, Argentina",
-      "statusLabel": "Fiduciary Advisory",
-      "description": "Comprehensive design and administration of commercial real estate investment trusts (REITs), industrial logistics parks, master-planned residential communities, and prime yield assets.",
-      "thesis": "Wealth preservation and inflation-hedged USD cash yields leveraging prime land assets governed by bankruptcy-remote fiduciary trust contracts.",
+      "categoryTag": "Team services",
+      "title": "Real Estate Project Documentation and Outreach",
+      "location": "Argentina",
+      "statusLabel": "Team service",
+      "description": "Documentation and authorized outreach for real estate projects. Each property's transaction is handled by its licensed specialist.",
+      "thesis": "The owner and its licensed real estate specialist set the price and terms. The team prepares the material and shares it with written authorization.",
       "highlights": [
-        "USD-denominated transparent Real Estate Investment Trust (REIT) structures.",
-        "Development of prime industrial warehouses, logistics parks, and lifestyle communities.",
-        "Quantitative discounted cash flow modeling, absorption metrics, and IRR targets.",
-        "Strict legal asset ring-fencing under Argentine Civil and Commercial Code (Law 26,994).",
-        "Commercial leasing to multinational corporate tenants."
+        "Property survey and photo record.",
+        "Dossier and presentation in Spanish and English.",
+        "Outreach with written authorization from the owner and the licensed specialist.",
+        "Visit schedule coordinated with the licensed specialist.",
+        "The specialist does not share its fees with the team."
       ],
       "metrics": [
         {
           "label": "Service",
-          "val": "REIT & RE Advisory",
+          "val": "Document preparation",
           "color": "text-gold"
         },
         {
-          "label": "Asset Class",
-          "val": "Industrial / Yield",
+          "label": "Scope",
+          "val": "Property owners",
           "color": "text-cyan"
         },
         {
-          "label": "Currency",
-          "val": "USD Yield",
+          "label": "Fee",
+          "val": "Fixed or milestone-based",
           "color": "text-green"
         },
         {
-          "label": "Deal Type",
-          "val": "Fiduciary Vehicle",
+          "label": "Contract",
+          "val": "Deliverable-based",
           "color": "text-gold"
         }
       ],
       "marketTrend": {
-        "local": "Mortgage lending recovery and tax normalization driving residential, logistics, and AAA corporate real estate developments.",
-        "intl": "Highly attractive construction costs in USD allowing international investors to secure premium yields and long-term capital gains."
+        "local": "Owners of productive projects need organized, verifiable, bilingual documentation to host visits and inquiries.",
+        "intl": "Foreign parties ask for complete data rooms and well-organized site visits before analyzing a project."
       }
     },
-    "dealType": "Socio Inversor / Desarrollo",
-    "tir": "18.0%",
-    "tir_target": "TIR > 15%",
-    "ebitda": "USD 7.5M/año (Margen 35%)",
-    "capitalStructure": "Socio Inversor / Fideicomiso al Costo con Plusvalía",
-    "regulatoryRegime": "Ley de Fideicomisos 24.441 & Crédito Hipotecario",
-    "financialNote_es": "Cálculo de TIR: Flujos de preventa al costo más renta por revalorización en polos urbanos en expansión. TIR del 18.0% vs. TIR > 15%.",
-    "financialNote_en": "IRR Methodology: Cost-based development pre-sales plus urban property capital appreciation. 18.0% IRR vs. IRR > 15%.",
-    "title": "Gestión de Proyectos de Bienes Raíces & Construcción",
-    "description": "Estructuración integral de vehículos de inversión inmobiliaria de renta corporativa (REITs), parques industriales, loteos turísticos y naves logísticas 'triple A' con flujos dolarizados.",
+    "dealType": "Servicio por entregables",
+    "tir": "No aplica",
+    "tir_target": "No aplica",
+    "ebitda": "Honorario fijo o por hitos",
+    "capitalStructure": "Contrato de servicios por entregables",
+    "regulatoryRegime": "CCCN arts. 1251 y 1252 (contrato de servicios)",
+    "financialNote_es": "Servicio del equipo con honorario fijo o por hitos, no atado al cierre de ninguna operación. La operación queda a cargo del especialista matriculado del proyecto; el equipo no representa a las partes ni presta asesoramiento financiero.",
+    "financialNote_en": "Team service with a fixed or milestone-based fee, not tied to the closing of any transaction. The transaction is handled by the project's licensed specialist; the team does not represent the parties or give financial advice.",
+    "title": "Difusión y documentación de proyectos inmobiliarios",
+    "description": "Preparación de la documentación y difusión autorizada de proyectos inmobiliarios. La operación de cada inmueble está a cargo de su especialista matriculado.",
     "status": "activo"
   },
   {
@@ -2516,7 +2516,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 30.0,
     "basePrice": 30000000,
-    "overpriceTarget": 1500000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 30M Fondo",
     "defaultStatus": "activo",
@@ -2629,7 +2629,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 310.0,
     "basePrice": 260000000,
-    "overpriceTarget": 12000000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 310M — Venta de Activo",
     "defaultStatus": "activo",
@@ -2743,7 +2743,7 @@ const DEFAULT_PROJECTS = [
     "assignedAgent": "daniel",
     "amountUSD": 5.5,
     "basePrice": 5500000,
-    "overpriceTarget": 500000,
+    "overpriceTarget": 0,
     "currency": "USD",
     "amountDisplay": "USD 5.5M CAPEX",
     "defaultStatus": "activo",
@@ -2859,12 +2859,12 @@ const DEFAULT_INTERLOCUTORS = [
     type: 'dueño_directo',
     email: 'rsalcedo@saltasolar.com',
     phone: '+54 9 387 452 8900',
-    contractSigned: 'Mandato de Venta No Exclusivo con Overprice',
+    contractSigned: 'Autorización de difusión + Contrato de servicios por entregables',
     signatureDate: '2026-03-15',
     expirationDate: '2026-09-15',
     tailPeriodMonths: 24,
     driveDocUrl: 'https://drive.google.com/file/d/mandato_salta_solar_salcedo',
-    notes: 'Dueño directo muy receptivo. Autorizado overprice sobre USD 42M.'
+    notes: 'Titular muy receptivo. Precio pretendido por el titular: USD 42M.'
   },
   {
     id: 'inter_02',
@@ -2873,12 +2873,12 @@ const DEFAULT_INTERLOCUTORS = [
     type: 'consultora_mandato',
     email: 'gmendieta@navieraaustral.com',
     phone: '+54 9 280 411 3450',
-    contractSigned: 'Acuerdo de Co-Brokering + NCNDA',
+    contractSigned: 'NDA bilateral + Autorización escrita del titular',
     signatureDate: '2026-04-10',
     expirationDate: '2027-04-10',
     tailPeriodMonths: 18,
     driveDocUrl: 'https://drive.google.com/file/d/cobrokering_naviera_austral',
-    notes: 'Consultora con mandato firmado del armador pesquero. Fee sharing 50/50 acordado.'
+    notes: 'Representante con autorización escrita del armador pesquero.'
   },
   {
     id: 'inter_03',
@@ -2887,26 +2887,26 @@ const DEFAULT_INTERLOCUTORS = [
     type: 'dueño_directo',
     email: 'cvalenzuela@grupopuerto.com.ar',
     phone: '+54 9 341 588 2300',
-    contractSigned: 'Mandato de Intermediación con Overprice',
+    contractSigned: 'Autorización de difusión + Contrato de servicios por entregables',
     signatureDate: '2026-01-20',
     expirationDate: '2026-08-30',
     tailPeriodMonths: 24,
     driveDocUrl: 'https://drive.google.com/file/d/mandato_valenzuela_puerto',
-    notes: 'Requiere renovación urgente del mandato antes de fin de mes.'
+    notes: 'Requiere renovación urgente de la autorización de difusión antes de fin de mes.'
   },
   {
     id: 'inter_04',
-    name: 'Andes Minerals Brokers',
+    name: 'Andes Minerals Partners',
     company: 'Mining Andes Holding',
     type: 'broker_sellside',
     email: 'deals@andesminerals.com',
     phone: '+54 9 11 4099 8700',
-    contractSigned: 'Inter-Broker Fee Agreement + NCNDA',
+    contractSigned: 'NDA bilateral',
     signatureDate: '2026-02-05',
     expirationDate: '2027-02-05',
     tailPeriodMonths: 12,
     driveDocUrl: 'https://drive.google.com/file/d/ncnda_andes_minerals',
-    notes: 'Broker intermedio con cadena de intermediarios. Proyecto suspendido temporalmente.'
+    notes: 'Contacto indirecto, sin autorización escrita del titular. Proyecto suspendido temporalmente.'
   },
   {
     id: 'inter_05',
@@ -2915,7 +2915,7 @@ const DEFAULT_INTERLOCUTORS = [
     type: 'fondo_directo',
     email: 'invest@greeninfra.co.uk',
     phone: '+44 20 7946 0912',
-    contractSigned: 'NDA Bilateral con Cláusula de No Circunvención & Buy-side Fee',
+    contractSigned: 'NDA bilateral',
     signatureDate: '2026-06-01',
     expirationDate: '2028-06-01',
     tailPeriodMonths: 24,
@@ -2929,12 +2929,12 @@ const DEFAULT_INTERLOCUTORS = [
     type: 'broker_buyside',
     email: 'contact@latamenergyadvisors.com',
     phone: '+1 305 555 0199',
-    contractSigned: 'Master Fee Protection Agreement (MFPA) + NCNDA',
+    contractSigned: 'NDA bilateral + Contrato de agencia con el fondo',
     signatureDate: '2026-02-14',
     expirationDate: '2028-02-14',
     tailPeriodMonths: 24,
     driveDocUrl: 'https://drive.google.com/file/d/mfpa_latam_energy_advisors',
-    notes: 'Broker buy-side vinculado a fondos de inversión suizos y nórdicos.'
+    notes: 'Agente que trabaja por cuenta de fondos de inversión suizos y nórdicos.'
   }
 ];
 
@@ -2969,7 +2969,7 @@ const DEFAULT_DEALS = [
     projectTitle: 'Parque Solar Fotovoltaico MATER 50 MW - Salta',
     interlocutorId: 'inter_06',
     targetName: 'LatAm Energy Capital Advisors',
-    targetType: 'Broker Buy-side (Fondos Suizos)',
+    targetType: 'Agente del fondo (Fondos Suizos)',
     objective: 'Evaluación de co-inversión para syndication bancaria internacional',
     presentationDate: '2026-07-02',
     controlDate: '2026-09-02',
@@ -3007,7 +3007,7 @@ const DEFAULT_DEALS = [
       mandateValid: true,
       feeProtectionConfirmed: true
     },
-    observations: 'LOI vinculante presentada por USD 19.7M. Overprice de USD 1.2M garantizado por escrow bancario.',
+    observations: 'LOI presentada por USD 19.7M (según el titular). La negociación está a cargo del especialista matriculado.',
     driveFolderUrl: 'https://drive.google.com/drive/u/0/folders/deal-pesca-atlantico',
     createdAt: '2026-05-20'
   }
@@ -3023,7 +3023,7 @@ const DEFAULT_SETTINGS = {
 const DATA_SCHEMA = {
   projects: {
     sheetName: 'PROYECTOS_OFERTA',
-    title: 'Proyectos de Inversión (Lado Oferta / Sell-Side)',
+    title: 'Proyectos (titulares)',
     idField: 'id',
     nameField: 'title',
     fields: [
@@ -3031,10 +3031,10 @@ const DATA_SCHEMA = {
       { key: 'title', label: 'Titulo_Proyecto', type: 'string', required: true, example: 'Parque Eólico Vientos del Sur 100 MW', desc: 'Nombre ejecutivo del proyecto' },
       { key: 'sector', label: 'Sector_Industria', type: 'string', required: true, example: 'Energía Renovable', desc: 'Energía Renovable, Pesca, Real Estate, Minería, etc.' },
       { key: 'basePrice', label: 'Precio_Base_USD', type: 'number', required: true, example: 45000000, desc: 'Precio neto base solicitado por el titular en USD' },
-      { key: 'overpriceTarget', label: 'Overprice_Objetivo_USD', type: 'number', required: false, example: 2500000, desc: 'Sobreprecio u honorario proyectado para la consultora en USD' },
+      { key: 'overpriceTarget', label: 'Honorario_Proyectado_USD', alias: 'Overprice_Objetivo_USD', type: 'number', required: false, example: 25000, desc: 'Honorario por hitos proyectado en USD (contrato de servicios o de agencia)' },
       { key: 'currency', label: 'Moneda', type: 'string', required: false, example: 'USD', desc: 'USD / EUR / ARS' },
       { key: 'status', label: 'Estado', type: 'string', required: true, example: 'activo', desc: 'activo | suspendido | bloqueado_por_gestion | vendido' },
-      { key: 'ownerName', label: 'Nombre_Titular_o_Mandatario', type: 'string', required: false, example: 'Dr. Roberto Salcedo', desc: 'Nombre del dueño o consultora con mandato' },
+      { key: 'ownerName', label: 'Nombre_Titular_o_Representante', alias: 'Nombre_Titular_o_Mandatario', type: 'string', required: false, example: 'Dr. Roberto Salcedo', desc: 'Nombre del titular o de su representante con autorización escrita' },
       { key: 'ownerType', label: 'Tipo_Titular', type: 'string', required: false, example: 'dueño_directo', desc: 'dueño_directo | consultora_mandato | broker_sellside' },
       { key: 'description', label: 'Descripcion_Resumen', type: 'string', required: false, example: 'Proyecto Ready to Build con PPA a 15 años', desc: 'Descripción técnica resumida' },
       { key: 'driveFolderUrl', label: 'Enlace_Carpeta_Drive', type: 'string', required: false, example: 'https://drive.google.com/drive/folders/...', desc: 'URL de Google Drive oficial' },
@@ -3043,12 +3043,12 @@ const DATA_SCHEMA = {
   },
   interlocutors: {
     sheetName: 'INTERLOCUTORES_Y_FONDOS',
-    title: 'Interlocutores, Fondos y Brokers (Oferta y Demanda)',
+    title: 'Titulares, representantes y fondos',
     idField: 'id',
     nameField: 'company',
     fields: [
       { key: 'id', label: 'ID_Interlocutor', type: 'string', required: true, example: 'inter_07', desc: 'Identificador único (ej. inter_07 o FONDO-01)' },
-      { key: 'company', label: 'Empresa_o_Fondo', type: 'string', required: true, example: 'Green Infra Partners Ltd', desc: 'Razón social o nombre institucional del fondo o consultora' },
+      { key: 'company', label: 'Empresa_o_Fondo', type: 'string', required: true, example: 'Green Infra Partners Ltd', desc: 'Razón social o nombre institucional del fondo o de la entidad' },
       { key: 'name', label: 'Nombre_Contacto_Principal', type: 'string', required: true, example: 'Mark Robinson', desc: 'Nombre y apellido del ejecutivo de cuenta o titular' },
       { key: 'type', label: 'Tipo_Interlocutor', type: 'string', required: true, example: 'fondo_directo', desc: 'fondo_directo | broker_buyside | dueño_directo | consultora_mandato | consultora_puente | broker_sellside' },
       { key: 'country', label: 'Pais_Origen', type: 'string', required: false, example: 'Reino Unido', desc: 'País de radicación o jurisdicción' },
@@ -3056,12 +3056,12 @@ const DATA_SCHEMA = {
       { key: 'phone', label: 'Telefono', type: 'string', required: false, example: '+44 20 7946 0912', desc: 'Teléfono con código de país' },
       { key: 'ticketTarget', label: 'Ticket_Inversion_Objetivo', type: 'string', required: false, example: 'USD 30M a 100M', desc: 'Rango de inversión buscado o capacidad financiera' },
       { key: 'sectorsTarget', label: 'Sectores_Interes', type: 'string', required: false, example: 'Solar, Eólica, Infraestructura', desc: 'Sectores económicos de foco' },
-      { key: 'contractSigned', label: 'Contrato_o_Acuerdo_Firmado', type: 'string', required: false, example: 'NDA Bilateral con Cláusula de No Circunvención & Buy-side Fee', desc: 'Mandato / Co-Brokering / NDA Bilateral / NCNDA / MFPA' },
+      { key: 'contractSigned', label: 'Contrato_o_Acuerdo_Firmado', type: 'string', required: false, example: 'NDA bilateral', desc: 'NDA bilateral / Autorización de difusión / Contrato de servicios / Contrato de agencia' },
       { key: 'signatureDate', label: 'Fecha_Firma_Contrato', type: 'date', isContractDate: true, required: false, example: '2026-06-01', desc: 'Fecha de firma del acuerdo (YYYY-MM-DD)' },
       { key: 'expirationDate', label: 'Fecha_Vencimiento_Contrato', type: 'date', isContractDate: true, required: false, example: '2028-06-01', desc: 'Fecha de expiración contractual (YYYY-MM-DD)' },
       { key: 'tailPeriodMonths', label: 'Tail_Period_Meses', type: 'number', required: false, example: 24, desc: 'Período de protección post-vencimiento (meses: 12, 18, 24)' },
       { key: 'driveDocUrl', label: 'Enlace_Documento_Drive', type: 'string', required: false, example: 'https://drive.google.com/file/d/...', desc: 'Enlace a PDF firmado en Google Drive' },
-      { key: 'notes', label: 'Notas_Estrategicas', type: 'string', required: false, example: 'Fondo institucional europeo. Ticket USD 30M-100M.', desc: 'Comentarios, mandatos o pautas de negociación' }
+      { key: 'notes', label: 'Notas_Estrategicas', type: 'string', required: false, example: 'Fondo institucional europeo. Ticket USD 30M-100M.', desc: 'Comentarios y pautas del orden de trabajo' }
     ]
   },
   deals: {
@@ -3071,19 +3071,19 @@ const DATA_SCHEMA = {
     nameField: 'objective',
     fields: [
       { key: 'id', label: 'ID_Deal', type: 'string', required: true, example: 'deal_04', desc: 'Identificador único del deal (ej. deal_04)' },
-      { key: 'projectId', label: 'ID_Proyecto_Asociado', type: 'string', required: true, example: 'proj_01', desc: 'ID del proyecto de inversión vinculado (debe coincidir con Hoja Proyectos)' },
+      { key: 'projectId', label: 'ID_Proyecto_Asociado', type: 'string', required: true, example: 'proj_01', desc: 'ID del proyecto asociado (debe coincidir con Hoja Proyectos)' },
       { key: 'projectTitle', label: 'Titulo_Proyecto_Referencia', type: 'string', required: false, example: 'Parque Solar Fotovoltaico MATER 50 MW - Salta', desc: 'Nombre del proyecto para lectura humana' },
-      { key: 'interlocutorId', label: 'ID_Fondo_o_Broker_Asociado', type: 'string', required: true, example: 'inter_05', desc: 'ID del fondo/broker vinculado (debe coincidir con Hoja Interlocutores)' },
-      { key: 'targetName', label: 'Nombre_Fondo_o_Inversor', type: 'string', required: false, example: 'Green Infrastructure Fund UK', desc: 'Nombre del fondo/broker de destino' },
-      { key: 'targetType', label: 'Tipo_Entidad_Destino', type: 'string', required: false, example: 'Fondo Institucional Directo', desc: 'Fondo Directo, Broker Buy-side, etc.' },
+      { key: 'interlocutorId', label: 'ID_Fondo_Asociado', alias: 'ID_Fondo_o_Broker_Asociado', type: 'string', required: true, example: 'inter_05', desc: 'ID del fondo asociado (debe coincidir con Hoja Interlocutores)' },
+      { key: 'targetName', label: 'Nombre_Fondo_o_Inversor', type: 'string', required: false, example: 'Green Infrastructure Fund UK', desc: 'Nombre del fondo de destino' },
+      { key: 'targetType', label: 'Tipo_Entidad_Destino', type: 'string', required: false, example: 'Fondo Institucional Directo', desc: 'Fondo directo, agente del fondo, family office, etc.' },
       { key: 'objective', label: 'Objetivo_de_la_Gestion', type: 'string', required: true, example: 'Presentación formal de Info Memo y validación PPA', desc: 'Propósito u objetivo de la presentación' },
       { key: 'stage', label: 'Etapa_Pipeline', type: 'string', required: true, example: 'Due Diligence', desc: 'Contacto Inicial | Teaser Enviado | NDA Firmado | En Análisis | Due Diligence | Oferta Vinculante | Cierre' },
       { key: 'presentationDate', label: 'Fecha_Presentacion_Formal', type: 'date', isContractDate: true, required: false, example: '2026-06-15', desc: 'Fecha de envío formal del Teaser / Deal Log (YYYY-MM-DD)' },
       { key: 'blindTeaserSent', label: 'Capa1_Blind_Teaser_Enviado', type: 'boolean', required: false, example: true, desc: 'SI / NO (o TRUE / FALSE)' },
       { key: 'ndaSigned', label: 'Capa1_NDA_Firmado', type: 'boolean', required: false, example: true, desc: 'SI / NO (o TRUE / FALSE)' },
       { key: 'dealLogNotified', label: 'Capa3_Deal_Log_Notificado', type: 'boolean', required: false, example: true, desc: 'SI / NO (o TRUE / FALSE) - Notificación formal fehaciente' },
-      { key: 'mandateValid', label: 'Capa2_Mandato_Vigente', type: 'boolean', required: false, example: true, desc: 'SI / NO (o TRUE / FALSE)' },
-      { key: 'feeProtectionConfirmed', label: 'Capa2_Overprice_Protegido', type: 'boolean', required: false, example: true, desc: 'SI / NO (o TRUE / FALSE)' },
+      { key: 'mandateValid', label: 'Autorizacion_Difusion_Vigente', alias: 'Capa2_Mandato_Vigente', type: 'boolean', required: false, example: true, desc: 'SI / NO (o TRUE / FALSE)' },
+      { key: 'feeProtectionConfirmed', label: 'Contrato_Servicios_o_Agencia', alias: 'Capa2_Overprice_Protegido', type: 'boolean', required: false, example: true, desc: 'SI / NO (o TRUE / FALSE)' },
       { key: 'driveFolderUrl', label: 'Enlace_Carpeta_Drive_Deal', type: 'string', required: false, example: 'https://drive.google.com/drive/folders/...', desc: 'Carpeta de la sub-gestión en Google Drive' },
       { key: 'observations', label: 'Observaciones_y_Minuta', type: 'string', required: false, example: 'Reunión acordada para discutir estructura de deuda y WACC 9.5%', desc: 'Notas de avance o acuerdos' }
     ]
@@ -3164,6 +3164,25 @@ class Store {
               }
               modified = true;
             });
+
+            // 2026-12-10: normas v3 de EnergyCPY: textos viejos de la semilla guardados en localStorage
+            const MIGRACION_VOCABULARIO_V3 = {"24382a64": "Autorización de difusión + Contrato de servicios por entregables", "c799f590": "Autorización de difusión + Contrato de servicios por entregables", "d7999eee": "NDA bilateral + Autorización escrita del titular", "db3c4b60": "NDA bilateral", "c6a10808": "NDA bilateral", "5628e724": "NDA bilateral + Contrato de agencia con el fondo", "ba1537e0": "Titular muy receptivo. Precio pretendido por el titular: USD 42M.", "b9758ea": "Representante con autorización escrita del armador pesquero.", "dd2c1c99": "Requiere renovación urgente de la autorización de difusión antes de fin de mes.", "4cbd3683": "Andes Minerals Partners", "71139fc8": "Contacto indirecto, sin autorización escrita del titular. Proyecto suspendido temporalmente.", "bd1aec4c": "Agente que trabaja por cuenta de fondos de inversión suizos y nórdicos.", "2ca2b7ff": "Agente del fondo (Fondos Suizos)", "6cc11037": "Entidad con fondos propios", "89414d04": "Agente del fondo", "17f84cd7": "LOI presentada por USD 19.7M (según el titular). La negociación está a cargo del especialista matriculado.", "5136dfc5": "Administrador · Gestor de proyectos", "d0715546": "Gestor de proyectos", "c488e7f6": "Pausado temporalmente a solicitud del titular o del integrante a cargo"};
+            const hashTexto = s => { let h = 0x811c9dc5; for (let k = 0; k < s.length; k++) { h ^= s.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
+            const migrarTexto = (obj, campos) => campos.forEach(c => {
+              const nuevo = obj && typeof obj[c] === 'string' ? MIGRACION_VOCABULARIO_V3[hashTexto(obj[c])] : null;
+              if (nuevo) { obj[c] = nuevo; modified = true; }
+            });
+            (parsed.interlocutors || []).forEach(i => migrarTexto(i, ['name', 'contractSigned', 'notes']));
+            (parsed.deals || []).forEach(d => migrarTexto(d, ['targetType', 'observations', 'contractSigned']));
+            (parsed.users || []).forEach(u => migrarTexto(u, ['role']));
+            if (parsed.activeUser) migrarTexto(parsed.activeUser, ['role']);
+            (parsed.statuses || []).forEach(s => migrarTexto(s, ['description']));
+            const ESTADOS_VIEJOS_V3 = ["473aeec4", "4feb1859", "50626567", "58ffbbff", "8091dad9", "89c2d094", "a543ccf2", "fa22d1e1", "fc3122cf"];
+            const semillaPorId = new Map(DEFAULT_PROJECTS.map(dp => [dp.id, dp]));
+            parsed.projects.forEach(p => ['statusProgress', 'roi'].forEach(c => {
+              const dp = semillaPorId.get(p.id);
+              if (dp && typeof p[c] === 'string' && p[c] !== dp[c] && ESTADOS_VIEJOS_V3.includes(hashTexto(p[c]))) { p[c] = dp[c]; modified = true; }
+            }));
 
             if (modified || parsed.projects.length < DEFAULT_PROJECTS.length) {
               this.saveData(parsed);
@@ -3331,7 +3350,7 @@ class Store {
     this.saveData();
   }
 
-  // Interlocutores (Dueños, Brokers, Fondos)
+  // Interlocutores (titulares, representantes y fondos)
   getInterlocutors() { return this.data.interlocutors; }
   getInterlocutor(id) { return this.data.interlocutors.find(i => i.id === id); }
   addInterlocutor(interlocutor) {
@@ -3702,7 +3721,7 @@ const store = new Store();
 
 /* --- FILE: auth.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Módulo de Autenticación y Control de Acceso por Perfil
  */
 
@@ -3787,7 +3806,7 @@ class AuthManager {
       // Notificación de bienvenida
       window.dispatchEvent(new CustomEvent('user-changed', { detail: found }));
     } else {
-      alert('Acceso Denegado: Correo no autorizado en el sistema de intermediación.');
+      alert('Acceso denegado: correo no autorizado en el dashboard de gestión de proyectos.');
     }
   }
 
@@ -3810,140 +3829,91 @@ const auth = new AuthManager();
 
 /* --- FILE: doc-templates.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
- * Plantillas y Cláusulas Esenciales de la Estrategia Documental en 3 Capas
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
+ * Modelos de documentos permitidos por las normas v3 (DB-30). Borradores: un abogado
+ * matriculado de Córdoba los revisa antes de la primera firma.
  */
 
+const TIPO_INTERLOCUTOR_ETIQUETA = {
+  'dueño_directo': 'Titular del proyecto',
+  consultora_mandato: 'Representante del titular',
+  consultora_puente: 'Contacto indirecto del titular',
+  fondo_directo: 'Fondo institucional',
+  broker_buyside: 'Agente del fondo',
+  broker_sellside: 'Contacto que presenta proyectos'
+};
+const etiquetaTipoInterlocutor = tipo => TIPO_INTERLOCUTOR_ETIQUETA[tipo] || String(tipo || '').replace(/_/g, ' ');
+
 const DOC_TEMPLATES = {
-  // Capa 1: Protección y Confidencialidad
   nda_bilateral: {
     id: 'nda_bilateral',
-    title: 'NDA Bilateral con Reconocimiento de Intermediación',
-    layer: 'Capa 1: Protección y Confidencialidad',
-    target: 'Lado Demanda: Fondos de Inversión / Inversores Institucionales Directos',
-    summary: 'Obliga a mantener confidencialidad absoluta sobre el cuaderno de venta (Info Memo), prohíbe el contacto directo con el titular del proyecto y reconoce la comisión de introducción (Buy-side fee).',
+    title: 'NDA bilateral',
+    layer: 'OT-P1 / OT-F1 · Firma digital o electrónica auditable',
+    target: 'Integrante + titular, o integrante + fondo',
+    summary: 'Protege la información reservada del proyecto. No reconoce honorarios ni restringe el contacto entre el titular y el fondo.',
     clauses: [
-      {
-        name: 'Cláusula de Confidencialidad Estricta',
-        text: 'La Parte Receptora se compromete a no divulgar, reproducir ni transferir a terceros ninguna Información Confidencial recibida en el marco de la evaluación del Proyecto, utilizándola única y exclusivamente para el análisis de una posible inversión o financiamiento.'
-      },
-      {
-        name: 'Cláusula de No Circunvención y Prohibición de Contacto Directo',
-        text: 'El Inversor reconoce expresamente que el Proyecto ha sido presentado por el Intermediario. En consecuencia, el Inversor se compromete a no entablar negociaciones, reuniones ni comunicaciones directas con los accionistas, directivos o representantes del Proyecto sin la presencia o autorización previa y por escrito del Intermediario.'
-      },
-      {
-        name: 'Reconocimiento de Honorarios de Introducción (Buy-side Fee)',
-        text: 'En caso de no acordarse una retribución a cargo de la parte vendedora, el Inversor reconoce y acepta abonar al Intermediario un honorario de éxito (Success Fee) del [X]% sobre el monto total desembolsado o estructurado en la transacción.'
-      }
-    ]
-  },
-  
-  ncnda_broker: {
-    id: 'ncnda_broker',
-    title: 'NCNDA (Non-Circumvention, Non-Disclosure Agreement) entre Consultoras / Brokers',
-    layer: 'Capa 1: Protección y Confidencialidad',
-    target: 'Lado Oferta/Demanda: Consultoras con Mandato y Brokers Externos',
-    summary: 'Pacto bilateral vinculante de no elusión y respeto recíproco de las carteras de proyectos e inversores.',
-    clauses: [
-      {
-        name: 'No Circunvención Recíproca',
-        text: 'Ninguna de las partes contactará ni intentará cerrar transacciones directas con los clientes, inversores, titulares o contactos presentados por la otra parte, reconociendo la titularidad exclusiva de la relación comercial por un período de [24/36] meses.'
-      },
-      {
-        name: 'Indemnización por Incumplimiento (Cláusula Penal)',
-        text: 'La violación de este pacto facultará a la parte perjudicada a reclamar como indemnización automática el equivalente al 100% de los honorarios brutos o sobreprecios generados en la transacción eludida.'
-      }
+      { name: 'Confidencialidad', text: 'La Parte Receptora no divulgará ni usará la Información Confidencial para otro fin que el análisis del Proyecto [Nombre], durante [24] meses desde la firma.' },
+      { name: 'Devolución de la información', text: 'A pedido de la Parte Reveladora, la Parte Receptora devolverá o destruirá la Información Confidencial y lo confirmará por escrito.' },
+      { name: 'Sin otras obligaciones', text: 'Este acuerdo no obliga a ninguna de las partes a celebrar operación alguna ni genera honorarios a favor de nadie.' }
     ]
   },
 
-  // Capa 2: Mandatos y Reparto de Honorarios
-  mandato_overprice_dueño: {
-    id: 'mandato_overprice_dueño',
-    title: 'Contrato de Intermediación / Mandato no Exclusivo con Overprice & Tail Period',
-    layer: 'Capa 2: Mandatos y Reparto de Honorarios',
-    target: 'Lado Oferta: Dueño Directo del Proyecto (Nivel 1)',
-    summary: 'Legitima al consultor para ofrecer el proyecto, fija el precio neto base del dueño, asegura el cobro íntegro del overprice y activa la protección de contactos por 12 a 24 meses.',
+  autorizacion_difusion: {
+    id: 'autorizacion_difusion',
+    title: 'Autorización de difusión del titular',
+    layer: 'OT-P2 · Firma digital o electrónica auditable',
+    target: 'Titular del proyecto (y especialista matriculado para la ficha)',
+    summary: 'Define qué se publica (teaser o ficha), con qué imágenes y datos, por cuánto tiempo y cómo se revoca.',
     clauses: [
-      {
-        name: 'Definición Económica y Overprice',
-        text: 'El Titular fija como retribución neta pretendida por la cesión o venta del Proyecto la suma de USD [Monto Neto Base]. Toda suma que exceda dicho importe ("Overprice") o comisión pactada corresponderá íntegramente al Consultor/Intermediario en concepto de honorarios profesionales de intermediación.'
-      },
-      {
-        name: 'Período de Cola (Tail Period / Protección de Contactos)',
-        text: 'Si durante la vigencia de este acuerdo o dentro de los [12 a 24] meses posteriores a su vencimiento, el Titular concreta total o parcialmente cualquier negocio, asociación o venta con inversores presentados formalmente por el Consultor, el Titular estará obligado a abonar la totalidad de los honorarios u overprice pactados.'
-      },
-      {
-        name: 'Éxito y Forma de Cobro (Success Fee)',
-        text: 'Los honorarios del Consultor se devengarán y serán exigibles al momento de la firma del contrato definitivo o del efectivo desembolso de fondos, retenidos directamente en la cuenta de custodia/escrow o cancelados en simultáneo.'
-      }
+      { name: 'Alcance', text: 'El Titular autoriza a [integrante] a difundir el Proyecto [Nombre] en el nivel [teaser / ficha], con las imágenes y los datos del Anexo I, que el Titular declara propios y verídicos.' },
+      { name: 'Especialista matriculado', text: 'Los detalles comerciales y la operación del Proyecto están a cargo de [nombre], [tipo y número de matrícula], quien autoriza que sus datos figuren en la ficha.' },
+      { name: 'Plazo y revocación', text: 'La autorización rige por [6] meses. El Titular puede revocarla por escrito en cualquier momento; la publicación se retira dentro de las 24 horas.' }
     ]
   },
 
-  cobrokering_fee_sharing: {
-    id: 'cobrokering_fee_sharing',
-    title: 'Acuerdo de Co-Brokering y Reparto de Honorarios (Fee Sharing)',
-    layer: 'Capa 2: Mandatos y Reparto de Honorarios',
-    target: 'Lado Oferta/Demanda: Consultora con Mandato Directo (Nivel 2)',
-    summary: 'Regula la colaboración entre dos consultoras fijando el reparto 50/50 o la autorización expresa de sobreprecio.',
+  contrato_servicios_entregables: {
+    id: 'contrato_servicios_entregables',
+    title: 'Contrato de servicios por entregables',
+    layer: 'OT-P3 (a) · Firma digital u ológrafa',
+    target: 'Integrante + titular del proyecto',
+    summary: 'Servicios de preparación documental y difusión con honorario fijo o por hitos, no atado al cierre (CCCN arts. 1251 y 1252).',
     clauses: [
-      {
-        name: 'Reparto de Honorarios (Fee Sharing)',
-        text: 'Las partes acuerdan distribuir los honorarios totales brutos derivados de la intermediación en una proporción del [50]% para la Consultora Originadora y [50]% para la Consultora Receptora/Comercializadora.'
-      },
-      {
-        name: 'Garantía de Mandato Vigente',
-        text: 'La Consultora Originadora declara y garantiza bajo juramento que cuenta con mandato/autorización formal vigente y facultades suficientes otorgadas por el Titular del Proyecto.'
-      }
+      { name: 'Objeto y entregables', text: 'El Prestador realizará los entregables del Anexo I (relevamiento, dossier, sala de datos, agenda de reuniones). Cada entregable se recibe con acta firmada por el Titular.' },
+      { name: 'Honorario', text: 'El Titular abonará USD [monto] por cada hito del Anexo II, + IVA si corresponde, dentro de los [10] días de firmada el acta de recepción. El honorario no depende de la conclusión de ninguna operación.' },
+      { name: 'Exclusiones', text: 'El Prestador no actúa como corredor, no representa a ninguna de las partes y no presta asesoramiento financiero; declara no poseer título ni matrícula de corredor. La operación está a cargo del especialista matriculado del Proyecto.' },
+      { name: 'Domicilio y jurisdicción', text: 'Las partes constituyen domicilio electrónico en [correos] y se someten a los tribunales ordinarios de la ciudad de Córdoba.' }
     ]
   },
 
-  mfpa_broker_fondo: {
-    id: 'mfpa_broker_fondo',
-    title: 'Master Fee Protection Agreement (MFPA)',
-    layer: 'Capa 2: Mandatos y Reparto de Honorarios',
-    target: 'Lado Demanda: Broker / Intermediario Externo del Fondo (Nivel 3)',
-    summary: 'Contrato estándar internacional de protección de honorarios entre brokers.',
+  contrato_agencia_fondo: {
+    id: 'contrato_agencia_fondo',
+    title: 'Contrato de agencia con el fondo',
+    layer: 'OT-F4 · Firma digital u ológrafa',
+    target: 'Integrante + fondo (solo si el fondo paga)',
+    summary: 'Promoción estable de negocios por cuenta del fondo, con remuneración pagada solo por el fondo (CCCN arts. 1479 y siguientes).',
     clauses: [
-      {
-        name: 'Protección Irrevocable de Comisiones',
-        text: 'Las comisiones devengadas serán abonadas de manera irrevocable e incondicional a las cuentas designadas por los intermediarios en cada desembolso parcial o total.'
-      }
+      { name: 'Objeto', text: 'El Agente promueve, de manera estable, continuada e independiente, negocios por cuenta del Fondo en el rubro [rubro] y la zona [zona], sin representar al Fondo ni a los titulares de los proyectos.' },
+      { name: 'Plazo', text: 'El contrato rige por [24] meses y se renueva automáticamente por períodos iguales, salvo preaviso escrito de [60] días.' },
+      { name: 'Remuneración', text: 'El Fondo abonará al Agente una remuneración de [x] % por cada operación concluida por su intermedio. El Agente no percibirá pago alguno de los titulares de los proyectos promovidos.' },
+      { name: 'Exclusiones', text: 'Quedan excluidas las operaciones con valores negociables en oferta (CCCN art. 1501). Si el Agente trabaja para otros fondos, este Fondo lo autoriza expresamente (art. 1481).' }
     ]
   },
 
-  // Capa 3: Registro y Trazabilidad
-  client_registration_sheet: {
-    id: 'client_registration_sheet',
-    title: 'Carta de Registro de Inversores / Deal Log Formal',
-    layer: 'Capa 3: Registro y Trazabilidad',
-    target: 'Operativo: Notificación fehaciente al Dueño o Mandatario',
-    summary: 'Notificación por escrito con fecha cierta y acuse de recibo que fija la autoría de la presentación de un inversor o fondo específico para un proyecto.',
+  registro_invitacion: {
+    id: 'registro_invitacion',
+    title: 'Registro de invitación nominativa a un proyecto',
+    layer: 'OT-F3 · Registro en el dashboard',
+    target: 'Fondo invitado (titular informado)',
+    summary: 'Deja constancia de qué fondo fue invitado a qué proyecto, en qué fecha y con qué NDA. No genera honorarios.',
     clauses: [
-      {
-        name: 'Texto Modelo de Notificación Formal',
-        text: 'Por la presente y en el marco del Contrato de Intermediación / Mandato suscrito el [Fecha], notificamos formalmente la presentación del Inversor / Fondo [Nombre de la Entidad] (representado por [Nombre del Interlocutor]) para evaluar el Proyecto [Nombre del Proyecto]. Queda expresamente registrado a los efectos de la protección de contactos y cómputo del Tail Period.'
-      }
-    ]
-  },
-
-  deal_specific_addendum: {
-    id: 'deal_specific_addendum',
-    title: 'Anexo Económico por Operación (Deal Specific Addendum)',
-    layer: 'Capa 3: Registro y Trazabilidad',
-    target: 'Operativo: Vinculación concreta a un proyecto bajo acuerdo marco',
-    summary: 'Fija los porcentajes, importes de overprice y condiciones de cobro exactas para una transacción particular.',
-    clauses: [
-      {
-        name: 'Condiciones Particulares de la Operación',
-        text: 'Para la operación referida al Proyecto [Nombre], con precio neto fijado en USD [Monto], se estipula un Overprice de USD [Monto Overprice], distribuible según el porcentaje pactado.'
-      }
+      { name: 'Texto modelo', text: 'Con autorización del Titular, se invitó al Fondo [Nombre de la Entidad] a consultar el Proyecto [Nombre del Proyecto] el [Fecha], bajo el NDA firmado el [Fecha]. La negociación, si la hay, sigue a cargo del especialista matriculado del Proyecto.' }
     ]
   }
 };
 
 /* --- FILE: templateManager.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Módulo Generador Dinámico de Plantillas Excel y CSV
  * Adaptable automáticamente ante cualquier cambio de esquema futuro
  */
@@ -3972,7 +3942,7 @@ class TemplateManager {
     const wsProjects = XLSX.utils.aoa_to_sheet(projectsData);
     XLSX.utils.book_append_sheet(wb, wsProjects, '1_PROYECTOS_OFERTA');
 
-    // 2. Hoja de Interlocutores, Fondos y Brokers
+    // 2. Hoja de Interlocutores y Fondos
     const interlocutorsHeaders = schema.interlocutors.fields.map(f => f.label);
     const currentInterlocutors = store.getInterlocutors();
     const interlocutorsData = [
@@ -4002,7 +3972,7 @@ class TemplateManager {
 
     // 4. Hoja de Guía, Instrucciones y Catálogos Permitidos
     const instructionsData = [
-      ['GUÍA DE CARGA Y ESPECIFICACIÓN DE CAMPOS - DASHBOARD DE INTERMEDIACIÓN FINANCIERA'],
+      ['GUÍA DE CARGA Y ESPECIFICACIÓN DE CAMPOS - DASHBOARD DE GESTIÓN DE PROYECTOS'],
       [''],
       ['REGLA FUNDAMENTAL: Las columnas se adaptan automáticamente al esquema del sistema. No modificar los nombres de las cabeceras.'],
       [''],
@@ -4010,7 +3980,7 @@ class TemplateManager {
       ['   - ID_Proyecto: Identificador único (ej. proj_01, proj_05).'],
       ['   - Estado: Valores permitidos -> activo | suspendido | bloqueado_por_gestion | vendido'],
       ['   - Tipo_Titular: dueño_directo | consultora_mandato | broker_sellside'],
-      ['   - Precios y Overprice: Expresar en números enteros sin comas ni símbolos de moneda (ej. 45000000).'],
+      ['   - Precios y honorarios: Expresar en números enteros sin comas ni símbolos de moneda (ej. 45000000).'],
       [''],
       ['2. HOJA "2_INTERLOCUTORES_FONDOS" (Oferta y Demanda):'],
       ['   - ID_Interlocutor: Identificador único (ej. inter_01, FONDO-01).'],
@@ -4042,7 +4012,7 @@ class TemplateManager {
 
 /* --- FILE: smartImporter.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Módulo de Importación Inteligente con Diff Visual, Alertas de Reemplazo,
  * Cargas Parciales y Resguardo Automático con Rollback
  */
@@ -4152,7 +4122,8 @@ class SmartImporter {
 
         const record = {};
         entityFields.forEach(field => {
-          const colIndex = headers.indexOf(field.label);
+          let colIndex = headers.indexOf(field.label);
+          if (colIndex === -1 && field.alias) colIndex = headers.indexOf(field.alias);
           if (colIndex !== -1 && row[colIndex] !== undefined) {
             let val = row[colIndex];
             
@@ -4328,7 +4299,7 @@ class SmartImporter {
 
     const sections = [
       { key: 'projects', title: 'Proyectos de Inversión (Lado Oferta)', icon: '📁' },
-      { key: 'interlocutors', title: 'Interlocutores, Fondos y Brokers (Oferta y Demanda)', icon: '👥' },
+      { key: 'interlocutors', title: 'Titulares, representantes y fondos', icon: '👥' },
       { key: 'deals', title: 'Sub-Gestiones y Deals (Pipeline)', icon: '🤝' }
     ];
 
@@ -4526,7 +4497,7 @@ const smartImporter = new SmartImporter();
 
 /* --- FILE: dashboard.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Módulo de Vista Principal (KPIs, Semáforo de Alertas y Próximas Reuniones)
  */
 
@@ -4603,7 +4574,7 @@ class DashboardModule {
           <div style="width: 10px; height: 10px; border-radius: 50%; background: ${expiredCount > 0 ? '#ef4444' : (warningCount > 0 ? '#f59e0b' : '#10b981')}; box-shadow: 0 0 10px ${expiredCount > 0 ? '#ef4444' : (warningCount > 0 ? '#f59e0b' : '#10b981')};"></div>
           <div>
             <h4 style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 2px;">Semáforo de Vigencias Legales</h4>
-            <p style="font-size: 12px; color: var(--text-muted);">Monitoreo continuo de mandatos de venta, acuerdos de brokeraje y períodos de cola (Tail Periods).</p>
+            <p style="font-size: 12px; color: var(--text-muted);">Seguimiento de autorizaciones de difusión, NDA, contratos y vencimientos.</p>
           </div>
         </div>
         <div class="alert-counts">
@@ -4650,13 +4621,13 @@ class DashboardModule {
 
         <div class="kpi-card">
           <div class="kpi-header">
-            <span class="kpi-title">Overprice Proyectado</span>
+            <span class="kpi-title">Honorario Proyectado</span>
             <div class="kpi-icon emerald">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
             </div>
           </div>
           <div class="kpi-value">$${(totalOverprice / 1000000).toFixed(2)}M</div>
-          <div class="kpi-subtext">Comisiones y sobreprecios protegidos por contrato</div>
+          <div class="kpi-subtext">Honorarios por entregables o agencia, según contrato</div>
         </div>
 
         <div class="kpi-card">
@@ -4685,14 +4656,14 @@ class DashboardModule {
           <div class="card-body" style="padding: 0;">
             ${alertList.length === 0 ? `
               <div style="padding: 32px; text-align: center; color: var(--text-muted); font-size: 13px;">
-                ✅ Toda la documentación de dueños y brokers se encuentra dentro de vigencia legal.
+                ✅ Toda la documentación de titulares y fondos está vigente.
               </div>
             ` : `
               <div class="table-responsive">
                 <table class="data-table">
                   <thead>
                     <tr>
-                      <th>Titular / Intermediario</th>
+                      <th>Titular / Representante</th>
                       <th>Contrato Firmado</th>
                       <th>Estado / Plazo</th>
                       <th>Acción</th>
@@ -4773,7 +4744,7 @@ class DashboardModule {
 
 /* --- FILE: projects.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Módulo de Gestión y Administración de Proyectos de Inversión
  */
 
@@ -4821,7 +4792,7 @@ class ProjectsModule {
               Cartera de Proyectos de Inversión
             </h3>
             <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
-              Administración de oportunidades de inversión, titulares, precios base y metas de overprice protegidas.
+              Administración de proyectos, titulares, precios base y honorarios proyectados.
             </p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -4880,7 +4851,7 @@ class ProjectsModule {
                     <th>Sector</th>
                     <th>Titular / Origen</th>
                     <th>Precio Base</th>
-                    <th>Overprice Proyectado</th>
+                    <th>Honorario Proyectado</th>
                     <th>Estado</th>
                     <th>Acciones</th>
                   </tr>
@@ -5099,17 +5070,17 @@ class ProjectsModule {
                 </div>
 
                 <div class="form-group">
-                  <label>Overprice / Honorario Proyectado (USD) *</label>
+                  <label>Honorario por hitos proyectado (USD) *</label>
                   <input type="number" id="inpProjOverprice" class="form-input" required value="${project ? project.overpriceTarget : ''}" placeholder="2500000">
                 </div>
               </div>
 
               <div class="form-grid-2">
                 <div class="form-group">
-                  <label>Titular / Originador Asociado *</label>
+                  <label>Titular / Representante asociado *</label>
                   <select id="inpProjOwner" class="form-select">
                     <option value="">-- Seleccionar Interlocutor --</option>
-                    ${interlocutors.map(i => `<option value="${i.id}" ${project && project.ownerId === i.id ? 'selected' : ''}>${i.name} (${i.company || 'Directo'}) - ${i.type}</option>`).join('')}
+                    ${interlocutors.map(i => `<option value="${i.id}" ${project && project.ownerId === i.id ? 'selected' : ''}>${i.name} (${i.company || 'Directo'}) - ${etiquetaTipoInterlocutor(i.type)}</option>`).join('')}
                   </select>
                 </div>
 
@@ -5272,20 +5243,20 @@ class ProjectsModule {
         `Modalidad de Inversión: ${p.modality || 'Direct Deal'}`,
         `Horizonte de Recupero Estimado (ROI): ${p.roi || 'A convenir'}`,
         `Estado Operativo: ${p.statusProgress || 'En cartera'}`,
-        `Estructuración y Mandato Protegido por ENERGY CPY`
+        `Documentación preparada por el equipo EnergyCPY con autorización del titular`
       ],
       metrics: [
         { label: "Ticket Inversión", val: p.amountDisplay || `$${Number(p.basePrice || 0).toLocaleString()} USD`, color: "gold" },
         { label: "Modalidad", val: p.modality || "Direct Deal", color: "blue" },
         { label: "Plazo / ROI", val: p.roi || "A Definir", color: "emerald" },
-        { label: "Gobernanza", val: "Bajo NDA / NCNDA", color: "rose" }
+        { label: "Confidencialidad", val: "Bajo NDA", color: "rose" }
       ]
     });
 
     const CONSULTANTS = {
       javier: {
         name: "Javier Ignacio Díaz",
-        role: "Director Ejecutivo & Consultor Principal",
+        role: "Coordinador comercial",
         email: "jidiaz@energycpy.com",
         phone: "+54 9 351 2064791",
         wsp: "5493512064791",
@@ -5294,7 +5265,7 @@ class ProjectsModule {
       },
       daniel: {
         name: "Daniel González",
-        role: "Consultor Senior & Negociaciones Estratégicas",
+        role: "Gestor de proyectos",
         email: "dgonzalez@energycpy.com",
         phone: "+54 9 2974 23-3028",
         wsp: "5492974233028",
@@ -5367,11 +5338,11 @@ Atentamente.`;
       <div class="op-header">
         <div>
           <div class="op-brand-title">ENERGY CPY</div>
-          <div class="op-brand-sub">Private Investment Advisory &bull; Deal Sourcing</div>
+          <div class="op-brand-sub">${isEn ? 'Independent team &bull; Project documentation' : 'Equipo independiente &bull; Documentación de proyectos'}</div>
         </div>
         <div class="op-meta-box">
           <div class="op-ref-code">${refCode}</div>
-          <div class="op-confidential-badge">${isEn ? 'Strictly Confidential &bull; Protected Deal' : 'Estricta Confidencialidad &bull; Trato Protegido'}</div>
+          <div class="op-confidential-badge">${isEn ? 'Confidential &bull; Under NDA' : 'Confidencial &bull; Bajo NDA'}</div>
         </div>
       </div>
 
@@ -5464,8 +5435,8 @@ Atentamente.`;
 
       <div class="op-disclaimer" style="text-align: center; font-size: 10px; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 8px;">
         ${isEn 
-          ? 'ENERGY CPY Argentina &bull; Private Placement & Sourcing Desk &bull; Strictly Confidential under NCNDA. All figures subject to final confirmation in formal Dataroom.' 
-          : 'ENERGY CPY Argentina &bull; Mandato de Intermediación y Sourcing Privado &bull; Estricta Confidencialidad bajo NCNDA. Datos sujetos a confirmación formal en Dataroom.'}
+          ? 'EnergyCPY &bull; Independent team &bull; Information supplied by the project owner, non-binding &bull; Confidential under NDA. All figures subject to confirmation in the data room.' 
+          : 'EnergyCPY &bull; Equipo independiente &bull; Información suministrada por el titular, no vinculante &bull; Confidencial bajo NDA. Datos sujetos a confirmación en la sala de datos.'}
       </div>
     `;
 
@@ -5543,7 +5514,7 @@ Atentamente.`;
 
 /* --- FILE: deals.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Módulo de Sub-Gestiones y Pipeline por Fondos / Inversores
  */
 
@@ -5576,10 +5547,10 @@ class DealsModule {
           <div>
             <h3>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue-main)" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-              Pipeline de Negociaciones y Sub-Gestiones por Fondo
+              Seguimiento de presentaciones por fondo
             </h3>
             <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
-              Seguimiento multi-deal: presentaciones en paralelo de proyectos a Fondos e Inversores con control de gatekeeper legal.
+              Invitaciones nominativas, reuniones y minutas por fondo, con control del orden de trabajo (OT-F).
             </p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -5680,7 +5651,7 @@ class DealsModule {
                       <div class="compliance-box" style="margin-top: 8px;">
                         <div class="compliance-title">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                          Checklist de Protección Legal y Anti-Circunvención
+                          Checklist del orden de trabajo
                           ${missingLegal ? `
                             <span style="margin-left: auto; font-size: 11px; color: #fbbf24; font-weight: 600;">⚠️ Documentos pendientes para Data Room</span>
                           ` : `
@@ -5695,16 +5666,16 @@ class DealsModule {
                             ${checklist.blindTeaserSent ? '✅' : '⚪'} Blind Teaser Enviado
                           </div>
                           <div style="display: flex; align-items: center; gap: 6px; color: ${checklist.infoMemoApproved ? '#34d399' : '#94a3b8'};">
-                            ${checklist.infoMemoApproved ? '✅' : '⚪'} Info Memo / Cuaderno Venta
+                            ${checklist.infoMemoApproved ? '✅' : '⚪'} Info Memo / Dossier
                           </div>
                           <div style="display: flex; align-items: center; gap: 6px; color: ${checklist.dealLogNotified ? '#34d399' : '#fbbf24'};">
                             ${checklist.dealLogNotified ? '✅' : '⚠️'} <strong>Carta de Registro Notificada</strong>
                           </div>
                           <div style="display: flex; align-items: center; gap: 6px; color: ${checklist.mandateValid ? '#34d399' : '#f87171'};">
-                            ${checklist.mandateValid ? '✅' : '❌'} <strong>Mandato de Origen Vigente</strong>
+                            ${checklist.mandateValid ? '✅' : '❌'} <strong>Autorización de difusión vigente</strong>
                           </div>
                           <div style="display: flex; align-items: center; gap: 6px; color: ${checklist.feeProtectionConfirmed ? '#34d399' : '#94a3b8'};">
-                            ${checklist.feeProtectionConfirmed ? '✅' : '⚪'} Anexo / MFPA de Honorarios
+                            ${checklist.feeProtectionConfirmed ? '✅' : '⚪'} Contrato de servicios o de agencia firmado
                           </div>
                         </div>
                       </div>
@@ -5822,7 +5793,7 @@ class DealsModule {
                 </div>
 
                 <div class="form-group">
-                  <label>Fondo o Broker Destinatario *</label>
+                  <label>Fondo destinatario *</label>
                   <input type="text" id="inpDealTargetName" class="form-input" required value="${deal ? deal.targetName : ''}" placeholder="Ej. Green Infrastructure Fund UK">
                 </div>
               </div>
@@ -5831,9 +5802,9 @@ class DealsModule {
                 <div class="form-group">
                   <label>Tipo de Interlocutor / Destinatario *</label>
                   <select id="inpDealTargetType" class="form-select">
-                    <option value="Fondo Institucional Directo" ${deal && deal.targetType === 'Fondo Institucional Directo' ? 'selected' : ''}>Fondo Institucional Directo (Buy-side Nivel 1)</option>
-                    <option value="Consultora Mandataria de Búsqueda" ${deal && deal.targetType === 'Consultora Mandataria de Búsqueda' ? 'selected' : ''}>Consultora Mandataria de Búsqueda (Buy-side Nivel 2)</option>
-                    <option value="Broker Externo del Fondo" ${deal && deal.targetType === 'Broker Externo del Fondo' ? 'selected' : ''}>Broker Externo del Fondo (Buy-side Nivel 3)</option>
+                    <option value="Fondo Institucional Directo" ${deal && deal.targetType === 'Fondo Institucional Directo' ? 'selected' : ''}>Fondo institucional directo</option>
+                    <option value="Entidad con fondos propios" ${deal && deal.targetType === 'Entidad con fondos propios' ? 'selected' : ''}>Entidad con fondos propios</option>
+                    <option value="Agente del fondo" ${deal && deal.targetType === 'Agente del fondo' ? 'selected' : ''}>Agente del fondo</option>
                     <option value="Inversor Privado / Family Office" ${deal && deal.targetType === 'Inversor Privado / Family Office' ? 'selected' : ''}>Inversor Privado / Family Office</option>
                   </select>
                 </div>
@@ -5879,19 +5850,19 @@ class DealsModule {
                   </label>
                   <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
                     <input type="checkbox" id="chkInfoMemo" ${checklist.infoMemoApproved ? 'checked' : ''}>
-                    Cuaderno Venta / Info Memo Habilitado
+                    Dossier / Info Memo habilitado
                   </label>
                   <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
                     <input type="checkbox" id="chkDealLog" ${checklist.dealLogNotified ? 'checked' : ''}>
-                    Carta de Registro Notificada (Deal Log)
+                    Invitación nominativa registrada
                   </label>
                   <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
                     <input type="checkbox" id="chkMandateValid" ${checklist.mandateValid ? 'checked' : ''}>
-                    Mandato de Venta / Overprice Vigente
+                    Autorización de difusión vigente
                   </label>
                   <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
                     <input type="checkbox" id="chkFeeProtection" ${checklist.feeProtectionConfirmed ? 'checked' : ''}>
-                    Anexo Económico / MFPA Confirmado
+                    Contrato de servicios o de agencia firmado
                   </label>
                 </div>
               </div>
@@ -5991,10 +5962,10 @@ class DealsModule {
   }
 }
 
-/* --- FILE: brokers.js --- */
+/* --- FILE: directorio.js (titulares, representantes y fondos) --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
- * Módulo de Directorio de Dueños Directos, Brokers y Fondos (Control de Vigencias)
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
+ * Módulo de directorio de titulares, representantes y fondos (control de vigencias)
  */
 
 
@@ -6048,10 +6019,10 @@ class BrokersModule {
           <div>
             <h3>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple-main)" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-              Directorio de Dueños Directos, Brokers y Fondos
+              Directorio de titulares, representantes y fondos
             </h3>
             <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
-              Supervisión de acuerdos firmados, fechas límites de renovación, períodos de cola (Tail Periods) y enlaces a Google Drive.
+              Supervisión de documentos firmados, fechas de renovación, plazos de confidencialidad y enlaces a Google Drive.
             </p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -6066,7 +6037,7 @@ class BrokersModule {
             </label>
             <button class="btn btn-primary btn-sm" id="btnNewInterlocutor">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Nuevo Contacto / Broker
+              Nuevo contacto
             </button>
           </div>
         </div>
@@ -6082,11 +6053,11 @@ class BrokersModule {
             <div class="filter-selects">
               <select id="interlocutorTypeFilter" class="form-select">
                 <option value="all" ${this.typeFilter === 'all' ? 'selected' : ''}>Todos los Tipos</option>
-                <option value="dueño_directo" ${this.typeFilter === 'dueño_directo' ? 'selected' : ''}>Dueño Directo (Sell-side N1)</option>
-                <option value="consultora_mandato" ${this.typeFilter === 'consultora_mandato' ? 'selected' : ''}>Consultora con Mandato (Sell-side N2)</option>
-                <option value="broker_sellside" ${this.typeFilter === 'broker_sellside' ? 'selected' : ''}>Broker Sell-side (Oportunidades)</option>
-                <option value="broker_buyside" ${this.typeFilter === 'broker_buyside' ? 'selected' : ''}>Broker Buy-side (Vinculado a Fondos)</option>
-                <option value="fondo_directo" ${this.typeFilter === 'fondo_directo' ? 'selected' : ''}>Fondo de Inversión Institucional</option>
+                <option value="dueño_directo" ${this.typeFilter === 'dueño_directo' ? 'selected' : ''}>Titular del proyecto</option>
+                <option value="consultora_mandato" ${this.typeFilter === 'consultora_mandato' ? 'selected' : ''}>Representante del titular (autorización escrita)</option>
+                <option value="broker_sellside" ${this.typeFilter === 'broker_sellside' ? 'selected' : ''}>Contacto que presenta proyectos</option>
+                <option value="broker_buyside" ${this.typeFilter === 'broker_buyside' ? 'selected' : ''}>Agente del fondo</option>
+                <option value="fondo_directo" ${this.typeFilter === 'fondo_directo' ? 'selected' : ''}>Fondo de inversión institucional</option>
               </select>
 
               <select id="interlocutorTrafficFilter" class="form-select">
@@ -6112,7 +6083,7 @@ class BrokersModule {
                     <th>Clasificación</th>
                     <th>Contrato Firmado</th>
                     <th>Vigencia & Vencimiento</th>
-                    <th>Tail Period</th>
+                    <th>Plazo de confidencialidad</th>
                     <th>Acciones</th>
                   </tr>
                 </thead>
@@ -6146,7 +6117,7 @@ class BrokersModule {
                         </td>
                         <td>
                           <span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-sm); background: var(--bg-surface); border: 1px solid var(--border-color); text-transform: capitalize;">
-                            ${(item.type || '').replace(/_/g, ' ')}
+                            ${etiquetaTipoInterlocutor(item.type)}
                           </span>
                         </td>
                         <td>
@@ -6250,7 +6221,7 @@ class BrokersModule {
       <div class="modal-backdrop active" id="interModalBackdrop">
         <div class="modal-dialog modal-lg">
           <div class="modal-header">
-            <h3>${isEdit ? 'Editar Contacto / Broker / Titular' : 'Nuevo Contacto / Broker / Titular'}</h3>
+            <h3>${isEdit ? 'Editar contacto' : 'Nuevo contacto'}</h3>
             <button class="btn-close-modal" id="btnCloseInterModal">&times;</button>
           </div>
           <div class="modal-body">
@@ -6271,18 +6242,18 @@ class BrokersModule {
                 <div class="form-group">
                   <label>Clasificación del Interlocutor *</label>
                   <select id="inpInterType" class="form-select">
-                    <option value="dueño_directo" ${item && item.type === 'dueño_directo' ? 'selected' : ''}>Dueño Directo (Sell-side Nivel 1)</option>
-                    <option value="consultora_mandato" ${item && item.type === 'consultora_mandato' ? 'selected' : ''}>Consultora con Mandato Directo (Sell-side Nivel 2)</option>
-                    <option value="consultora_puente" ${item && item.type === 'consultora_puente' ? 'selected' : ''}>Consultora Puente / Cadena Larga (Sell-side Nivel 3)</option>
-                    <option value="fondo_directo" ${item && item.type === 'fondo_directo' ? 'selected' : ''}>Fondo de Inversión Institucional (Buy-side Nivel 1)</option>
-                    <option value="broker_buyside" ${item && item.type === 'broker_buyside' ? 'selected' : ''}>Broker Vinculado a Fondos (Buy-side Nivel 2/3)</option>
-                    <option value="broker_sellside" ${item && item.type === 'broker_sellside' ? 'selected' : ''}>Broker que Presenta Oportunidades (Sell-side)</option>
+                    <option value="dueño_directo" ${item && item.type === 'dueño_directo' ? 'selected' : ''}>Titular del proyecto</option>
+                    <option value="consultora_mandato" ${item && item.type === 'consultora_mandato' ? 'selected' : ''}>Representante del titular (autorización escrita)</option>
+                    <option value="consultora_puente" ${item && item.type === 'consultora_puente' ? 'selected' : ''}>Contacto indirecto del titular</option>
+                    <option value="fondo_directo" ${item && item.type === 'fondo_directo' ? 'selected' : ''}>Fondo de inversión institucional</option>
+                    <option value="broker_buyside" ${item && item.type === 'broker_buyside' ? 'selected' : ''}>Agente del fondo</option>
+                    <option value="broker_sellside" ${item && item.type === 'broker_sellside' ? 'selected' : ''}>Contacto que presenta proyectos</option>
                   </select>
                 </div>
 
                 <div class="form-group">
-                  <label>Contrato Legal Firmado *</label>
-                  <input type="text" id="inpInterContract" class="form-input" required value="${item ? item.contractSigned : 'Mandato de Intermediación con Overprice'}" placeholder="Ej. Mandato de Venta / Co-Brokering / NDA">
+                  <label>Documento firmado *</label>
+                  <input type="text" id="inpInterContract" class="form-input" required value="${item ? item.contractSigned : 'Autorización de difusión + Contrato de servicios por entregables'}" placeholder="Ej. NDA bilateral / Autorización de difusión / Contrato de servicios">
                 </div>
               </div>
 
@@ -6300,7 +6271,7 @@ class BrokersModule {
 
               <div class="form-grid-2">
                 <div class="form-group">
-                  <label>Período de Cola / Tail Period (Meses)</label>
+                  <label>Plazo de confidencialidad (meses)</label>
                   <input type="number" id="inpInterTail" class="form-input" value="${item ? item.tailPeriodMonths : 24}" placeholder="24">
                 </div>
 
@@ -6397,8 +6368,8 @@ class BrokersModule {
 
 /* --- FILE: compliance.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
- * Módulo de Matriz Legal & Estrategia Documental en 3 Capas
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
+ * Módulo de orden de trabajo y modelos de documentos permitidos
  */
 
 
@@ -6416,59 +6387,65 @@ class ComplianceModule {
           <div>
             <h3>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-main)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Estrategia Documental para Intermediación Financiera en 3 Capas
+              Orden de trabajo firmado (normas v3)
             </h3>
             <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
-              Protocolo legal para evitar circunvenciones, asegurar el cobro de honorarios/overprice y mantener trazabilidad probatoria total.
+              Cada proyecto y cada fondo avanzan por etapas con su documento firmado. Un solo lado paga por proyecto y el especialista matriculado lleva la operación.
             </p>
           </div>
           <a href="https://drive.google.com" target="_blank" class="btn btn-drive">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
-            Bóveda de Modelos en Google Drive
+            Documentos firmados en Google Drive
           </a>
         </div>
 
         <div class="card-body">
-          <!-- Grilla de las 3 Capas -->
           <div class="grid-3" style="margin-bottom: 28px;">
             <div class="card" style="border: 1px solid rgba(56, 189, 248, 0.3); background: var(--bg-surface);">
               <div class="card-header" style="background: rgba(56, 189, 248, 0.1);">
-                <h4 style="font-size: 14px; color: var(--blue-main);">1. Protección & Confidencialidad</h4>
+                <h4 style="font-size: 14px; color: var(--blue-main);">1. Por proyecto (OT-P)</h4>
               </div>
               <div class="card-body" style="font-size: 12px; color: var(--text-muted);">
-                <p style="margin-bottom: 8px;"><strong>Momento:</strong> Antes de revelar datos sensibles, ubicaciones exactas o nombres de sociedades.</p>
-                <ul style="padding-left: 18px; line-height: 1.6;">
-                  <li><strong>NDA Bilateral</strong> con Fondos e Inversores Institucionales.</li>
-                  <li><strong>NCNDA Bilateral Estricto</strong> con consultoras y brokers.</li>
-                  <li><strong>Teaser Ciego (Blind Teaser)</strong> sin información deducible.</li>
-                </ul>
+                <ol style="padding-left: 18px; line-height: 1.6;">
+                  <li>NDA con el titular.</li>
+                  <li>Autorización de difusión.</li>
+                  <li>Carril de cobro: contrato de servicios o constancia de que el titular no paga.</li>
+                  <li>Teaser anónimo.</li>
+                  <li>Especialista matriculado verificado.</li>
+                  <li>Ficha con el bloque del especialista matriculado.</li>
+                  <li>Entregables con acta de recepción.</li>
+                  <li>Baja de la publicación.</li>
+                </ol>
               </div>
             </div>
 
             <div class="card" style="border: 1px solid rgba(245, 158, 11, 0.3); background: var(--bg-surface);">
               <div class="card-header" style="background: rgba(245, 158, 11, 0.1);">
-                <h4 style="font-size: 14px; color: var(--gold-light);">2. Mandatos & Honorarios</h4>
+                <h4 style="font-size: 14px; color: var(--gold-light);">2. Por fondo (OT-F)</h4>
               </div>
               <div class="card-body" style="font-size: 12px; color: var(--text-muted);">
-                <p style="margin-bottom: 8px;"><strong>Momento:</strong> Antes de presentar formalmente a las partes o abrir el Info Memo.</p>
-                <ul style="padding-left: 18px; line-height: 1.6;">
-                  <li><strong>Mandato de Venta con Overprice</strong> y Tail Period (12-24 meses) con Dueño Directo.</li>
-                  <li><strong>Acuerdo de Co-Brokering + Fee Sharing</strong> (50/50 o sobreprecio) con consultoras.</li>
-                  <li><strong>MFPA</strong> con brokers externos del fondo.</li>
-                </ul>
+                <ol style="padding-left: 18px; line-height: 1.6;">
+                  <li>NDA con el fondo.</li>
+                  <li>Declaración de categoría (200.000 UVA).</li>
+                  <li>Invitación nominativa al proyecto.</li>
+                  <li>Contrato de agencia, solo si el fondo paga.</li>
+                  <li>Seguimiento de reuniones y documentos.</li>
+                  <li>Factura solo al fondo, por el CUIT del integrante.</li>
+                </ol>
               </div>
             </div>
 
             <div class="card" style="border: 1px solid rgba(16, 185, 129, 0.3); background: var(--bg-surface);">
               <div class="card-header" style="background: rgba(16, 185, 129, 0.1);">
-                <h4 style="font-size: 14px; color: var(--emerald-main);">3. Registro & Trazabilidad</h4>
+                <h4 style="font-size: 14px; color: var(--emerald-main);">3. Firmas y reglas</h4>
               </div>
               <div class="card-body" style="font-size: 12px; color: var(--text-muted);">
-                <p style="margin-bottom: 8px;"><strong>Momento:</strong> Al momento exacto de presentar un proyecto o inversor concreto.</p>
                 <ul style="padding-left: 18px; line-height: 1.6;">
-                  <li><strong>Carta de Registro (Deal Log)</strong> formal con acuse de recibo y fecha cierta.</li>
-                  <li><strong>Anexo Económico por Operación</strong> (Deal Specific Addendum) fijando montos.</li>
-                  <li><strong>Minutas de Reunión</strong> registradas en el Dashboard.</li>
+                  <li><strong>NDA y autorizaciones:</strong> firma digital o electrónica auditable.</li>
+                  <li><strong>Contratos:</strong> firma digital u ológrafa con original guardado.</li>
+                  <li>Una imagen de firma pegada no vale.</li>
+                  <li>Un solo lado paga por proyecto.</li>
+                  <li>El especialista matriculado no comparte sus honorarios con el equipo.</li>
                 </ul>
               </div>
             </div>
@@ -6478,7 +6455,7 @@ class ComplianceModule {
           <div class="card" style="background: var(--bg-surface);">
             <div class="card-header">
               <h4 style="font-size: 15px; color: var(--text-main);">
-                📖 Modelos de Contratos y Cláusulas Blindadas
+                📖 Modelos de documentos permitidos (borradores para revisión de abogado)
               </h4>
               <span style="font-size: 12px; color: var(--text-muted);">Selecciona un documento para ver sus cláusulas clave</span>
             </div>
@@ -6520,7 +6497,7 @@ class ComplianceModule {
 
 /* --- FILE: inquiries.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Módulo de Gestión de Consultas del Showroom Web (Tickets Únicos ECPY)
  * Con Sincronización Automática en Tiempo Real (BroadcastChannel, Storage Events y Polling)
  */
@@ -6690,7 +6667,7 @@ class InquiriesModule {
             </div>
           </div>
           <div class="kpi-value" style="font-size: 1.8rem; font-weight: 700; color: #34d399; margin-top: 6px;">${answeredCount}</div>
-          <div class="kpi-subtext" style="font-size: 0.78rem; color: var(--text-muted);">Atendidos por el consultor</div>
+          <div class="kpi-subtext" style="font-size: 0.78rem; color: var(--text-muted);">Atendidos por el integrante a cargo</div>
         </div>
 
         <div class="kpi-card" style="padding: 16px 20px; border-left: 4px solid #64748b;">
@@ -6764,9 +6741,9 @@ class InquiriesModule {
 
             <!-- Consultant Filter -->
             <div style="display: flex; align-items: center; gap: 6px;">
-              <label style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Consultor:</label>
+              <label style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Integrante:</label>
               <select id="inquiriesConsultantSelect" class="form-control" style="padding: 7px 12px; border-radius: 6px; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); color: #fff; font-size: 0.85rem;">
-                <option value="all" ${this.consultantFilter === 'all' ? 'selected' : ''}>Todos los Consultores</option>
+                <option value="all" ${this.consultantFilter === 'all' ? 'selected' : ''}>Todos los integrantes</option>
                 <option value="javier" ${this.consultantFilter === 'javier' ? 'selected' : ''}>Javier Ignacio Diaz</option>
                 <option value="daniel" ${this.consultantFilter === 'daniel' ? 'selected' : ''}>Daniel Gonzalez</option>
               </select>
@@ -6787,7 +6764,7 @@ class InquiriesModule {
                 <th style="padding: 12px 16px; font-weight: 700; color: #94a3b8; width: 140px;">FECHA Y HORA</th>
                 <th style="padding: 12px 16px; font-weight: 700; color: #94a3b8;">INTERESADO / EMPRESA</th>
                 <th style="padding: 12px 16px; font-weight: 700; color: #94a3b8;">PROYECTO SELECCIONADO</th>
-                <th style="padding: 12px 16px; font-weight: 700; color: #94a3b8; width: 160px;">CONSULTOR</th>
+                <th style="padding: 12px 16px; font-weight: 700; color: #94a3b8; width: 160px;">INTEGRANTE</th>
                 <th style="padding: 12px 16px; font-weight: 700; color: #94a3b8; width: 150px;">ESTADO</th>
                 <th style="padding: 12px 16px; font-weight: 700; color: #94a3b8; text-align: right; width: 130px;">ACCIONES</th>
               </tr>
@@ -7023,10 +7000,10 @@ class InquiriesModule {
         <div style="margin-top: 6px; padding: 14px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); color: #cbd5e1; font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap;">${item.clientMessage || 'El interesado no agregó un mensaje adicional; solicita contacto y ficha técnica.'}</div>
       </div>
 
-      <!-- Consultor Asignado & Estado -->
+      <!-- Integrante asignado y estado -->
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px;">
         <div style="background: rgba(255,255,255,0.02); padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
-          <span style="font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Consultor Especialista Asignado</span>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Integrante asignado</span>
           <div style="font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px;">${item.assignedConsultantName}</div>
           <div style="font-size: 0.78rem; color: var(--text-muted);">${item.assignedConsultantEmail}</div>
         </div>
@@ -7142,7 +7119,7 @@ class InquiriesModule {
       return;
     }
 
-    const headers = ["Ticket ID", "Fecha", "Interesado", "Empresa", "Email", "Teléfono", "Proyecto", "Mensaje", "Consultor Asignado", "Estado"];
+    const headers = ["Ticket ID", "Fecha", "Interesado", "Empresa", "Email", "Teléfono", "Proyecto", "Mensaje", "Integrante asignado", "Estado"];
     const rows = inquiries.map(i => [
       i.id,
       i.dateFormatted || i.timestamp,
@@ -7185,7 +7162,7 @@ class InquiriesModule {
 
 /* --- FILE: settings.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Módulo de Configuración, Plantillas Excel Dinámicas, Importador y Respaldo de Datos
  */
 
@@ -7621,7 +7598,7 @@ class SettingsModule {
 
 /* --- FILE: app.js --- */
 /**
- * DASHBOARD DE GESTIÓN DE INTERMEDIACIÓN FINANCIERA
+ * DASHBOARD DE GESTIÓN DE PROYECTOS (EnergyCPY)
  * Aplicación Principal y Enrutador SPA
  */
 
@@ -7672,10 +7649,10 @@ class AppRouter {
     // Actualizar Título en Top Header
     const titles = {
       dashboard: { title: 'Dashboard Ejecutivo & Resumen', sub: 'Visión integral de cartera, semáforos de vigencia y KPIs financieros' },
-      projects: { title: 'Gestión de Proyectos de Inversión', sub: 'Administración de oportunidades, precios base, overprice y estados' },
-      deals: { title: 'Pipeline de Negociaciones por Fondos', sub: 'Sub-gestiones simultáneas, control de gatekeeper y minutas' },
-      interlocutors: { title: 'Directorio de Dueños & Brokers', sub: 'Supervisión de mandatos, acuerdos de brokeraje y períodos de cola' },
-      compliance: { title: 'Estrategia Documental en 3 Capas', sub: 'Matriz de protección legal, modelos de contratos y no circunvención' },
+      projects: { title: 'Gestión de Proyectos', sub: 'Administración de proyectos, precios base, honorarios y estados' },
+      deals: { title: 'Seguimiento por fondo', sub: 'Invitaciones, reuniones y minutas por fondo' },
+      interlocutors: { title: 'Titulares y fondos', sub: 'Documentos firmados, vencimientos y plazos de confidencialidad' },
+      compliance: { title: 'Orden de trabajo', sub: 'Etapas firmadas por proyecto y por fondo, y modelos de documentos permitidos' },
       inquiries: { title: 'Consultas Showroom & Tickets Únicos ECPY', sub: 'Gestión de prospectos calificados, solicitudes de dossier y coordinación de reuniones' },
       settings: { title: 'Configuración del Sistema & Backups', sub: 'Estados de proyecto personalizados, días de alerta y copias JSON' }
     };

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard de Gestión de Proyectos e Intermediación Financiera</title>
-  <meta name="description" content="Plataforma ejecutiva de administración de proyectos de inversión, sub-gestiones con fondos, matriz de protección legal en 3 capas y control de vigencias.">
+  <title>Dashboard de gestión de proyectos · EnergyCPY</title>
+  <meta name="description" content="Dashboard de gestión de proyectos de EnergyCPY: orden de trabajo por proyecto y por fondo, documentos firmados y control de vigencias.">
   
   <!-- CSS -->
   <link rel="stylesheet" href="css/main.css">
@@ -22,7 +22,7 @@
       </div>
       <h2 style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; color: #f8fafc; margin-bottom: 8px; letter-spacing: -0.02em;">Acceso Restringido</h2>
       <p style="font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 24px;">
-        Plataforma de Intermediación Financiera y Gestión de Proyectos. Ingrese la clave de autorización personal para desbloquear el sistema:
+        Dashboard de gestión de proyectos de EnergyCPY. Ingrese la clave de autorización personal para desbloquear el sistema:
       </p>
       <form id="securityGateForm" onsubmit="event.preventDefault(); validateSecurityPassword();">
         <div style="position: relative; margin-bottom: 16px;">
@@ -100,10 +100,10 @@
     <div class="auth-card">
       <div class="brand-logo" style="margin: 0 auto 16px; width: 48px; height: 48px; font-size: 24px;">AG</div>
       <h2 style="font-family: var(--font-heading); font-size: 20px; color: var(--text-main); margin-bottom: 6px;">
-        Acceso al Sistema de Intermediación
+        Acceso al dashboard de gestión de proyectos
       </h2>
       <p style="font-size: 13px; color: var(--text-muted);">
-        Plataforma restringida exclusivamente a consultores acreditados. Selecciona tu perfil de acceso:
+        Acceso restringido a los integrantes del equipo. Selecciona tu perfil de acceso:
       </p>
 
       <div class="auth-avatar-grid">
@@ -111,9 +111,9 @@
           <div class="avatar">J</div>
           <div>
             <strong style="font-size: 14px;">Javier</strong>
-            <p style="font-size: 11px; color: var(--gold-light);">inventario.energycpy@gmail.com</p>
+            <p style="font-size: 11px; color: var(--gold-light);">jidiaz@energycpy.com</p>
             <span style="font-size: 10px; background: rgba(245, 158, 11, 0.2); padding: 2px 6px; border-radius: var(--radius-sm); margin-top: 4px; display: inline-block;">
-              Admin & Consultor
+              Administrador · Gestor de proyectos
             </span>
           </div>
         </button>
@@ -122,9 +122,9 @@
           <div class="avatar">D</div>
           <div>
             <strong style="font-size: 14px;">Daniel</strong>
-            <p style="font-size: 11px; color: var(--blue-main);">gonzalezmarcelo2105ypf@gmail.com</p>
+            <p style="font-size: 11px; color: var(--blue-main);">dgonzalez@energycpy.com</p>
             <span style="font-size: 10px; background: rgba(56, 189, 248, 0.2); padding: 2px 6px; border-radius: var(--radius-sm); margin-top: 4px; display: inline-block;">
-              Consultor
+              Gestor de proyectos
             </span>
           </div>
         </button>
@@ -145,7 +145,7 @@
       <div class="sidebar-header">
         <div class="brand-logo">AG</div>
         <div class="brand-info">
-          <h1>Intermediación Pro</h1>
+          <h1>EnergyCPY</h1>
           <span>Gestión de Proyectos</span>
         </div>
       </div>
@@ -172,13 +172,13 @@
         <li class="nav-item">
           <a class="nav-link" data-view="interlocutors">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-            Dueños Directos & Brokers
+            Titulares y fondos
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link" data-view="compliance">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Matriz Legal en 3 Capas
+            Orden de trabajo
           </a>
         </li>
         <li class="nav-item">
@@ -202,7 +202,7 @@
           <div class="user-avatar" id="userAvatar">J</div>
           <div class="user-details">
             <div class="user-name" id="userName">Javier</div>
-            <div class="user-role" id="userRole">Admin & Consultor</div>
+            <div class="user-role" id="userRole">Administrador · Gestor de proyectos</div>
           </div>
           <button class="btn-switch-user" id="btnSwitchUser" title="Cambiar de usuario">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 17l5-5-5-5M21 12H9M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/></svg>
@@ -322,7 +322,7 @@
         <div class="one-pager-sheet" id="onePagerSheet">
           <!-- Watermark Overlay -->
           <div class="one-pager-watermark">
-            ENERGY CPY &mdash; PRIVATE INVESTMENT ADVISORY
+            ENERGYCPY &mdash; EQUIPO INDEPENDIENTE
           </div>
           <div id="onePagerContent">
             <!-- Dynamic project content injected via JS -->
